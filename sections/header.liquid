@@ -270,45 +270,96 @@
 <div class="fixed-overlay z-10"></div>
 {%- render 'menu-drawer', section: section, blocks: section.blocks -%}
 
+{%- liquid
+  assign schema_home_url = shop.url | append: '/'
+  assign schema_organization_id = schema_home_url | append: '#organization'
+  assign schema_website_id = schema_home_url | append: '#website'
+  assign schema_webpage_id = schema_home_url | append: '#webpage'
+
+  assign schema_social_keys = 'social_twitter_link,social_facebook_link,social_pinterest_link,social_instagram_link,social_tiktok_link,social_tumblr_link,social_snapchat_link,social_youtube_link,social_vimeo_link' | split: ','
+-%}
+
+{%- capture schema_social_links -%}
+  {%- assign schema_first_social_link = true -%}
+
+  {%- for schema_social_key in schema_social_keys -%}
+    {%- assign schema_social_link = settings[schema_social_key] | default: '' | strip -%}
+
+    {%- if schema_social_link != blank and schema_social_link != '#' -%}
+      {%- assign schema_https_prefix = schema_social_link | slice: 0, 8 -%}
+      {%- assign schema_http_prefix = schema_social_link | slice: 0, 7 -%}
+
+      {%- if schema_https_prefix == 'https://' or schema_http_prefix == 'http://' -%}
+        {%- unless schema_first_social_link -%},{%- endunless -%}
+        {{- schema_social_link | json -}}
+        {%- assign schema_first_social_link = false -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign schema_social_links = schema_social_links | strip -%}
+
 <script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "Organization",
-    "name": {{ shop.name | json }},
-    {% if settings.logo %}
-      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OnlineStore",
+      "@id": {{ schema_organization_id | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ schema_home_url | json }},
+      "description": "Vivnook creates women's scrubs and medical uniforms that bring personal style and clinical function together, with optional embroidery and complimentary pant hemming.",
+      "email": "support@vivnook.com",
+      {% if settings.logo != blank %}
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+        },
+      {% endif %}
+      {% if schema_social_links != blank %}
+        "sameAs": [{{ schema_social_links }}],
+      {% endif %}
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "support@vivnook.com",
+        "url": {{ schema_home_url | append: 'pages/contact' | json }}
+      }
+    }
+    {% if request.page_type == 'index' %}
+      ,
+      {
+        "@type": "WebSite",
+        "@id": {{ schema_website_id | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ schema_home_url | json }},
+        "inLanguage": {{ request.locale.iso_code | json }},
+        "publisher": {
+          "@id": {{ schema_organization_id | json }}
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": {{ schema_webpage_id | json }},
+        "url": {{ canonical_url | json }},
+        "name": {{ page_title | json }},
+        {% if page_description != blank %}
+          "description": {{ page_description | json }},
+        {% endif %}
+        "inLanguage": {{ request.locale.iso_code | json }},
+        "isPartOf": {
+          "@id": {{ schema_website_id | json }}
+        },
+        "about": {
+          "@id": {{ schema_organization_id | json }}
+        }
+      }
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
-  }
+  ]
+}
 </script>
 
-{%- if request.page_type == 'index' -%}
-  {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "WebSite",
-      "name": {{ shop.name | json }},
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {{ potential_action_target | json }},
-        "query-input": "required name=search_term_string"
-      },
-      "url": {{ request.origin | append: page.url | json }}
-    }
-  </script>
-{%- endif -%}
 {% schema %}
 {
   "name": "t:sections.header.name",
