@@ -254,11 +254,6 @@ document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth +
     </div>
 
     {% sections 'overlay-group' %}
-    {%- unless request.page_type == 'cart' -%}
-      {{ 'vivnook-added-to-bag.css' | asset_url | stylesheet_tag }}
-      <script src="{{ 'vivnook-added-to-bag.js' | asset_url }}" defer="defer"></script>
-      {% render 'vivnook-added-to-bag-modal' %}
-    {%- endunless -%}
     {%- liquid
       if template.name == 'product'
         section 'sticky-atc-bar'

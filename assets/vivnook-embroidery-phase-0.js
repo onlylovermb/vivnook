@@ -387,18 +387,11 @@
 
   const refreshAndOpenCart = async (form, parsedState) => {
     form.dispatchProductAddedEvent(parsedState);
-    const showAddedToBag = Boolean(window.VivnookAddedToBag?.show);
-    if (showAddedToBag) {
-      // The confirmation reads the completed server cart. Wait for it before the
-      // background drawer refresh so the two UI states cannot race each other.
-      await window.VivnookAddedToBag.show({ product: { variant_id: form.productIdInput?.value }, trigger: form.lastSubmittedElement });
-    } else {
-      form.showCartDrawer();
-    }
+    form.showCartDrawer();
     const refreshed = waitForCartRefresh();
     document.dispatchEvent(new CustomEvent('cart:refresh', {
       bubbles: true,
-      detail: { open: !showAddedToBag },
+      detail: { open: true },
     }));
     await refreshed;
   };

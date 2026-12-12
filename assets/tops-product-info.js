@@ -22,18 +22,6 @@
     if (!response.ok) throw new Error('Unable to refresh your cart.');
     return response.json();
   };
-  const addedToBag = () => window.VivnookAddedToBag?.show ? window.VivnookAddedToBag : null;
-  const waitForAddedToBag = () => {
-    const ready = addedToBag();
-    if (ready) return Promise.resolve(ready);
-    return new Promise((resolve) => {
-      const timeout = window.setTimeout(() => resolve(addedToBag()), 4000);
-      window.addEventListener('vivnook:added-to-bag-ready', () => {
-        window.clearTimeout(timeout);
-        resolve(addedToBag());
-      }, { once: true });
-    });
-  };
   function enhance() {
     const root = document.querySelector(selector);
     if (!root) return;
@@ -178,19 +166,11 @@
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || 'Unable to add the look. Please try again.');
         const cart = await cartRequest();
-        // Keep header counts current without opening the cart. The drawer HTML
-        // is refreshed after the confirmation modal closes or View Bag is used.
         FoxTheme.pubsub?.publish?.(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
-        const confirmation = await waitForAddedToBag();
-        if (!confirmation) throw new Error('Your look was added, but the confirmation could not load. Please refresh and try again.');
-        const firstVariantId = String(selects[0]?.value || '');
-        const addedItem = cart.items.find((item) => String(item.variant_id) === firstVariantId)
-          || data.items?.[0]
-          || cart.items[cart.items.length - 1];
-        await confirmation.show({ item: addedItem, trigger: add });
+        document.querySelector('cart-drawer')?.setActiveElement?.(add);
         document.dispatchEvent(new CustomEvent('cart:refresh', {
           bubbles: true,
-          detail: { open: false },
+          detail: { open: true },
         }));
         status.textContent = '';
         status.hidden = true;

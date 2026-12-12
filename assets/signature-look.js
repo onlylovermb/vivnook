@@ -63,21 +63,6 @@
       },
     }));
   };
-  const lookDisplayItem = () => {
-    const form = productInfo.querySelector('.main-product-form');
-    const selectedVariantId = form ? Number(new FormData(form).get('id')) : 0;
-    const selectedVariant = variants.look.find((variant) => Number(variant.id) === selectedVariantId);
-    const color = selectedVariant?.color || currentLookColor();
-    return {
-      product_id: variants.product?.id,
-      product_title: variants.product?.title || 'Vivnook Signature Look™',
-      title: variants.product?.title || 'Vivnook Signature Look™',
-      image: selectedVariant?.image || variants.product?.image || '',
-      variant_title: color,
-      type: 'The Look',
-      options_with_values: [{ name: 'Color', value: color }],
-    };
-  };
   const optionLabel = (control) => {
     if (control.id) {
       const escapedId = window.CSS?.escape ? CSS.escape(control.id) : control.id.replace(/(["'\\.#:[\]])/g, '\\$1');
@@ -237,18 +222,6 @@
   };
   const verifyAvailability = (selection) => Object.values(selection)
     .every((variant) => variant?.available === true);
-  const addedToBag = () => window.VivnookAddedToBag?.show ? window.VivnookAddedToBag : null;
-  const waitForAddedToBag = () => {
-    const ready = addedToBag();
-    if (ready) return Promise.resolve(ready);
-    return new Promise((resolve) => {
-      const timeout = window.setTimeout(() => resolve(addedToBag()), 1500);
-      window.addEventListener('vivnook:added-to-bag-ready', () => {
-        window.clearTimeout(timeout);
-        resolve(addedToBag());
-      }, { once: true });
-    });
-  };
   const refreshCart = async (result, submitButton) => {
     const cartResponse = await fetch(ajaxRoute(FoxTheme.routes.cart_url), FoxTheme.utils.fetchConfig('json', 'GET'));
     if (!cartResponse.ok) throw new Error('THE LOOK was added, but the cart could not be refreshed.');
@@ -265,17 +238,11 @@
       return false;
     };
     const hasCartDrawer = Boolean(document.querySelector('cart-drawer'));
-    const addedToBagModal = await waitForAddedToBag();
-    const showAddedToBag = Boolean(addedToBagModal?.show);
-    if (showAddedToBag) {
-      await addedToBagModal.show({ product: result, item: lookDisplayItem(), trigger: submitButton });
-    } else if (!openCartDrawer() && FoxTheme.settings.cartType === 'page') window.location.assign(FoxTheme.routes.cart_url);
-    else if (!hasCartDrawer) {
-      window.requestAnimationFrame(openCartDrawer);
-    }
+    if (!openCartDrawer() && FoxTheme.settings.cartType === 'page') window.location.assign(FoxTheme.routes.cart_url);
+    else if (!hasCartDrawer) window.requestAnimationFrame(openCartDrawer);
     document.dispatchEvent(new CustomEvent('cart:refresh', {
       bubbles: true,
-      detail: { open: hasCartDrawer && !showAddedToBag },
+      detail: { open: hasCartDrawer },
     }));
   };
 

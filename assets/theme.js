@@ -2077,11 +2077,7 @@ class ProductsBundle extends HTMLElement {
               },
             })
           );
-          if (window.VivnookAddedToBag?.show) {
-            window.VivnookAddedToBag.show({ product: parsedState, trigger: this.lastClickedElement });
-          } else {
-            this.cartDrawerElement && this.cartDrawerElement.show(this.lastClickedElement);
-          }
+          this.cartDrawerElement && this.cartDrawerElement.show(this.lastClickedElement);
         }
       })
       .catch((e) => {
@@ -2739,11 +2735,7 @@ class ProductForm extends HTMLFormElement {
         this.updateCartState(cartJson);
         this.dispatchProductAddedEvent(parsedState);
 
-        if ((this.classList.contains('main-product-form') || this.closest('.sticky-atc-bar')) && window.VivnookAddedToBag?.show) {
-          window.VivnookAddedToBag.show({ product: parsedState, trigger: this.lastSubmittedElement });
-        } else {
-          this.showCartDrawer();
-        }
+        this.showCartDrawer();
       })
       .catch((error) => {
         console.log(error);
