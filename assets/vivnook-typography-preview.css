@@ -107,4 +107,18 @@
     }
   }
 
+  /* Match the established Pants fabric-benefit typography across product pages. */
+  body .vivnook-fabric-lab__item > :is(strong, p),
+  body .vivnook-fabric-lab__item > :is(strong, p) * {
+    font-family: 'Vivnook Text', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+  }
+  @media (max-width: 749px) {
+    body .vivnook-fabric-lab__item > :is(strong, p),
+    body .vivnook-fabric-lab__item > :is(strong, p) * {
+      font-size: 13px !important;
+    }
+  }
 }
