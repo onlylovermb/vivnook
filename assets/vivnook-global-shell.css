@@ -498,7 +498,7 @@ fieldset.product-form__input--button[data-vivnook-recommendation-anchor] > :not(
   }
 
   @media (hover: hover) {
-    :is(.vivnook-embroidery__entry-card, .vivnook-cart-embroidery-link):enabled:hover,
+    .vivnook-embroidery__entry-card:enabled:hover,
     .tops-look [data-look-select]:enabled:hover,
     [data-vivnook-product-layout] .look-quantity-select:has(> .look-quantity-select__trigger:enabled:hover),
     product-info :is(.look-size__options, .product-form__input--button[data-vivnook-size-options]) > input[type="radio"]:not(:checked, :disabled, .disabled, [aria-disabled="true"]) + label:not(.disabled, [aria-disabled="true"], .sold-out, [data-disabled="true"]):hover,

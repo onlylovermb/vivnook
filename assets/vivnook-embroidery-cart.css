@@ -147,10 +147,11 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 .cart-drawer .cart-item--standalone-look-product .signature-look-cart-item__remove{position:absolute;z-index:2;top:5px;right:8px;display:flex;align-items:center;justify-content:center;width:32px;height:26px;padding:0;border:0;background:transparent;color:#222}
 .cart-drawer .cart-item--standalone-look-product .signature-look-cart-item__remove svg{width:32px;height:26px}
 
-/* Fanny packs use a vertical title, color and details stack. */
+/* Fanny packs share the variant/details row used by scrubs. */
 .cart-drawer .cart-item[data-handle*="fanny"] .cart-item__details > .grid{gap:0;justify-content:center}
-.cart-drawer .cart-item[data-handle*="fanny"] .vivnook-cart-item-footer{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;margin-top:13px;padding-top:0}
+.cart-drawer .cart-item[data-handle*="fanny"] .vivnook-cart-item-footer{flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px;margin-top:13px;padding-top:0}
 .cart-drawer .cart-item[data-handle*="fanny"] .vivnook-cart-view-details{text-align:left}
+.cart-drawer .cart-item[data-handle*="fanny"] .cart-item__details > .cart-item__discounts{margin-block-start:8px}
 
 /* Shared cart typography, including individual products and look members. */
 :is(.cart-drawer,.cart) .cart-item .cart-item__title,
@@ -186,7 +187,7 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
   align-items: center;
 }
 
-.cart-drawer .cart-item[data-vivnook-garment-kind="top"] .vivnook-cart-item-footer {
+.cart-drawer .cart-item:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"]) .vivnook-cart-item-footer {
   margin-block-start: 0;
   padding-block-start: 0;
 }
@@ -195,18 +196,18 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 .cart-drawer .signature-look-cart-group .cart-item--signature-look-member .cart-item__product {
   height: auto;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product[data-vivnook-garment-kind="top"]) .cart-item__details {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) .cart-item__details {
   align-self: center;
   padding-block: 4px;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product[data-vivnook-garment-kind="top"]) .cart-item__details > .grid {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) .cart-item__details > .grid {
   height: auto;
   row-gap: 6px;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product[data-vivnook-garment-kind="top"]) .cart-item__details > .grid > :is(:first-child, .vivnook-cart-embroidery-link, .vivnook-cart-length-option) {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) .cart-item__details > .grid > :is(:first-child, .vivnook-cart-embroidery-link, .vivnook-cart-length-option) {
   margin-block: 0;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product[data-vivnook-garment-kind="top"]) [data-vivnook-cart-editor] {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) [data-vivnook-cart-editor] {
   display: contents;
 }
 
@@ -251,7 +252,7 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 .signature-look-cart-group--personalized .signature-look-cart-group__actions{border-bottom:0}
 .signature-look-cart-group--personalized > .cart-item--embroidery-service{border-bottom:0}
 [data-vivnook-cart-editor]{display:contents!important}
-[data-vivnook-cart-editor] .vivnook-embroidery{margin:0!important;padding:0!important;border:0!important;border-bottom:0!important;height:0!important;min-height:0!important;max-height:0!important}
+[data-vivnook-cart-editor] .vivnook-embroidery{display:contents!important;margin:0!important;padding:0!important;border:0!important;border-bottom:0!important;height:0!important;min-height:0!important;max-height:0!important}
 [data-vivnook-cart-editor] .vivnook-embroidery__entry{display:none!important}
 
 /* Bespoke Embroidery detail cards follow the supplied design reference. */
@@ -336,3 +337,21 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 /* The entire quantity box opens the 1�C9 menu, with a visible black caret. */
 
 /* Raise the open menu's stacking ancestors above later cart rows. */
+
+/* Match the optional length-adjustment checkbox in the cart drawer. */
+.cart-drawer .vivnook-cart-embroidery-link > .vivnook-cart-checkbox{flex:0 0 20px;min-width:20px}
+.cart-drawer .vivnook-cart-embroidery-link > .vivnook-cart-embroidery-link__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-decoration:underline}
+
+/* Optional services share one frame and the same spacing above the variants. */
+.cart-drawer :is(.vivnook-cart-embroidery-link,.vivnook-cart-length-option){width:100%;max-width:100%;gap:10px;padding-inline:10px;background:transparent;color:#222}
+@media(max-width:749px){
+ .cart-drawer :is(.vivnook-cart-embroidery-link,.vivnook-cart-length-option){gap:5px;padding-inline:5px}
+}
+
+/* Both optional-service checks share dimensions and a centred tick. */
+.cart-drawer :is(.vivnook-cart-embroidery-link,.vivnook-cart-length-option) > .vivnook-cart-checkbox{
+ box-sizing:border-box;flex:0 0 20px;width:20px;min-width:20px;height:20px;margin:0;overflow:visible;
+}
+.cart-drawer :is(.vivnook-cart-embroidery-link,.vivnook-cart-length-option) > .vivnook-cart-checkbox:is(.is-checked,:checked)::after{
+ box-sizing:border-box;left:50%;top:50%;width:6px;height:11px;transform:translate(-50%,-60%) rotate(35deg);
+}
