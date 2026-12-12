@@ -242,31 +242,66 @@
     }
   };
 
+  let removalPending = false;
+  const showRemovalError = (source, message) => {
+    const region = source?.closest(CART_REGION_SELECTOR);
+    if (!region) return;
+    let notice = region.querySelector('[data-vivnook-removal-error]');
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.dataset.vivnookRemovalError = '';
+      notice.setAttribute('role', 'alert');
+      (region.querySelector('.cart-drawer__header') || region).append(notice);
+    }
+    notice.textContent = message;
+  };
+
   const removeCurrentGroupMembers = async (groupId, scope, source) => {
-    source?.closest('cart-items')?.setAttribute('aria-busy', 'true');
+    if (removalPending) return;
+    removalPending = true;
+    const region = source?.closest('cart-items');
+    region?.setAttribute('aria-busy', 'true');
+    source?.setAttribute('aria-busy', 'true');
+    source?.closest(CART_REGION_SELECTOR)?.querySelector('[data-vivnook-removal-error]')?.remove();
     let removed = false;
     try {
-      const matching = uniqueItems(groupItems(groupId)).filter((item) => {
-        if (scope === 'all') return true;
-        if (scope === 'logo') return ['LOGO_BW', 'LOGO_FULL_COLOR', 'LOGO_DIGITIZATION'].includes(item.dataset.embroideryServiceType);
-        return item.dataset.embroideryServiceType === scope;
+      // Discounts and property changes can replace line keys. Read the server cart first.
+      const response = await fetchWithTimeout(FoxTheme.routes.cart_url + '.js', {
+        credentials: 'same-origin', cache: 'no-store',
       });
-      if (!matching.length) throw new Error('The embroidery item is no longer in the cart.');
-
-      const updates = {};
-      matching.forEach((item) => { updates[item.dataset.cartItemKey] = 0; });
-      const response = await fetchWithTimeout(FoxTheme.routes.cart_update_url, {
+      if (response.status === 429) throw notifyRateLimit(response);
+      if (!response.ok) throw new Error('Unable to refresh your bag. Please try again.');
+      const cart = await response.json();
+      const sourceKey = source?.closest('[data-cart-item-key]')?.dataset.cartItemKey;
+      const matching = cart.items.filter((item) => {
+        const properties = item.properties || {};
+        if (!groupId) return Boolean(sourceKey) && item.key === sourceKey;
+        if (properties._embroidery_group_id !== groupId) return false;
+        const role = properties._embroidery_role;
+        if (scope === 'all') return role === 'garment' || role === 'service';
+        if (role !== 'service') return false;
+        if (scope === 'services') return true;
+        if (scope === 'logo') return ['LOGO_BW', 'LOGO_FULL_COLOR', 'LOGO_DIGITIZATION'].includes(properties._embroidery_service_type);
+        return properties._embroidery_service_type === scope;
+      });
+      if (!matching.length) throw new Error('Your bag has changed. Please reopen it and try again.');
+      const updates = Object.fromEntries(matching.map((item) => [item.key, 0]));
+      const updateResponse = await fetchWithTimeout(FoxTheme.routes.cart_update_url, {
         ...FoxTheme.utils.fetchConfig('javascript'),
         body: JSON.stringify({ updates }),
       });
-      if (response.status === 429) throw notifyRateLimit(response);
-      const result = await response.json();
-      if (!response.ok || result.errors) throw responseError(response, result, 'Unable to remove embroidery.');
+      const result = await updateResponse.json();
+      if (!updateResponse.ok || result.errors) throw responseError(updateResponse, result, 'Unable to remove embroidery. Please try again.');
       removed = true;
     } catch (error) {
-      if (error.code !== 'VIVNOOK_CART_RATE_LIMITED') console.error('Vivnook Embroidery removal failed.', error);
+      if (error.code !== 'VIVNOOK_CART_RATE_LIMITED') {
+        console.error('Vivnook Embroidery removal failed.', error);
+        showRemovalError(source, error.message);
+      }
     } finally {
-      source?.closest('cart-items')?.removeAttribute('aria-busy');
+      removalPending = false;
+      region?.removeAttribute('aria-busy');
+      source?.removeAttribute('aria-busy');
       if (removed) document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
     }
   };
@@ -328,6 +363,8 @@
     const item = remove.closest(ITEM_SELECTOR);
     // Pants can carry legacy metadata, but deleting pants must never delete embroidery.
     if (item?.dataset.embroideryRole === 'garment' && !isEmbroideryOwner(item)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
     if (isRateLimited()) { renderRateLimitNotice(); return; }
     const type = item.dataset.embroideryServiceType;
     const scope = item.dataset.embroideryRole === 'garment' && isEmbroideryOwner(item)
@@ -345,10 +382,11 @@
     event.stopImmediatePropagation();
     if (isRateLimited()) { renderRateLimitNotice(); return; }
     const groupId = button.closest('.vivnook-embroidery-cart__heading')?.dataset.embroideryGroupId;
-    const updates = {};
-    uniqueItems(groupItems(groupId)).filter((item) => item.dataset.embroideryRole === 'service')
-      .forEach((item) => { updates[item.dataset.cartItemKey] = 0; });
-    if (Object.keys(updates).length) updateGroup(updates, button);
+    if (!groupId) {
+      showRemovalError(button, 'Unable to identify this embroidery. Please reopen your bag and try again.');
+      return;
+    }
+    removeCurrentGroupMembers(groupId, 'services', button);
   };
 
   const toggleLengthAdjustment = async (event) => {

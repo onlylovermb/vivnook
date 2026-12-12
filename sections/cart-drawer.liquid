@@ -192,8 +192,8 @@
                       assign vivnook_garment_kind = 'pant'
                     endif
                     assign is_standalone_look_product = false
-                    unless signature_bundle == 'signature-look'
-                      if item.product.title contains 'Scrub Top' or item.product.title contains 'Scrub Pant' or item.product.title contains 'Fanny Pack'
+                    unless signature_bundle == 'signature-look' and signature_bundle_instance != blank
+                      if vivnook_garment_kind == 'top' or vivnook_garment_kind == 'pant' or item.product.title contains 'Fanny Pack'
                         assign is_standalone_look_product = true
                       endif
                     endunless
