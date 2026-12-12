@@ -72,7 +72,6 @@
   const form = roots[0]?.querySelector('[data-vivnook-fit-form]');
   const modal = roots[0];
   const chartModalId = document.querySelector('[data-vivnook-smart-size-chart]')?.id || '';
-  let pendingPurchase = null;
 
   const clearSnapshotInputs = (purchaseForm) => {
     purchaseForm.querySelectorAll('[data-vivnook-fit-snapshot-property]').forEach((input) => input.remove());
@@ -90,12 +89,6 @@
       purchaseForm.append(input);
     });
   };
-  const resumePurchase = ({ purchaseForm, submitter }) => {
-    if (!purchaseForm?.isConnected) return;
-    if (submitter?.isConnected && submitter.form === purchaseForm && !submitter.disabled) purchaseForm.requestSubmit(submitter);
-    else purchaseForm.requestSubmit();
-  };
-
   const setFieldUnits = () => {
     roots.forEach((root) => {
       root.querySelectorAll('[data-vivnook-unit-for]').forEach((unit) => {
@@ -275,10 +268,7 @@
     renderPdpState();
     document.dispatchEvent(new CustomEvent('vivnook:fit-profile-updated', { detail: { state: normalize(state) } }));
     modal?.dispatchEvent(new Event('vivnook:fit-profile-saved'));
-    const purchase = pendingPurchase;
-    pendingPurchase = null;
-    const hidden = modal?.hide();
-    if (purchase) Promise.resolve(hidden).then(() => resumePurchase(purchase));
+    modal?.hide();
   });
 
   window.addEventListener('submit', (event) => {
@@ -288,19 +278,11 @@
     state = load();
     const snapshot = getSnapshot(state);
     if (!snapshot) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
       clearSnapshotInputs(purchaseForm);
-      pendingPurchase = { purchaseForm, submitter: event.submitter || purchaseForm.querySelector('[type="submit"]') };
-      draftProfile = { ...state.profile };
-      renderForm();
-      delete modal?.dataset.vivnookReturnChartKind;
-      modal?.show(pendingPurchase.submitter || purchaseForm);
       return;
     }
     applySnapshotToForm(purchaseForm, snapshot);
   }, true);
-  modal?.addEventListener('modal:handleAfterHide', () => { pendingPurchase = null; });
 
   renderForm();
   renderPdpState();
