@@ -81,7 +81,7 @@
         "color_scheme": "scheme-118ad4fd-a250-44d4-bdf7-cb33b57e67f9",
         "enable_follow_on_shop": true,
         "show_social": false,
-        "enable_country_selector": true,
+        "enable_country_selector": false,
         "enable_language_selector": false,
         "payment_enable": true,
         "footer_bottom_menu": "",
