@@ -322,11 +322,11 @@
         return;
       }
       const updates = {};
-      const sourceLookInstance = standaloneItem.dataset.signatureLookInstance || '';
-      const sourceIsInsideLook = Boolean(standaloneItem.closest('.signature-look-cart-group'));
+      // Partial legacy looks can have services without the bundle-instance property.
+      // The embroidery group identifies which services belong to this top.
       uniqueItems(groupItems(groupId)).filter((member) =>
-        (member.dataset.signatureLookInstance || '') === sourceLookInstance &&
-        Boolean(member.closest('.signature-look-cart-group')) === sourceIsInsideLook
+        member.dataset.cartItemKey === standaloneItem.dataset.cartItemKey ||
+        (isEmbroideryOwner(standaloneItem) && member.dataset.embroideryRole === 'service')
       ).forEach((member) => {
         const policy = SERVICE_QUANTITY_POLICY[member.dataset.embroideryServiceType];
         updates[member.dataset.cartItemKey] = policy === 'perGroup' && quantity > 0 ? 1 : quantity;

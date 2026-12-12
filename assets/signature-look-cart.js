@@ -93,7 +93,10 @@
       // A display group is valid only when its three cart lines form one complete
       // look at the same quantity. Rendering partial or mixed groups would show
       // customers an incorrect price, so leave those rows ungrouped instead.
-      if (!isCompleteLookGroup(items)) {
+      const complete = isCompleteLookGroup(items);
+      // Only complete, rendered bundles may hide their individual cart controls.
+      items.forEach((item) => item.classList.toggle('cart-item--standalone-look-product', !complete));
+      if (!complete) {
         // These rows were created before the transaction-level safeguards.
         // They are safe to offer for removal only when no embroidery service is attached.
         if (items.every((item) => !item.dataset.embroideryGroupId)) invalidLegacyInstances.push(instance);
