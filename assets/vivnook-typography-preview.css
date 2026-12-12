@@ -29,14 +29,82 @@
     font-family: 'Vivnook Text', 'Helvetica Neue', Arial, sans-serif !important;
   }
 
-  body :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .product__title),
-  body :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .product__title) * {
+  body :is(main h1, main h2, .product__title),
+  body :is(main h1, main h2, .product__title) * {
     font-family: 'Vivnook Editorial', Garamond, Georgia, serif !important;
   }
 
-  /* Prices, selectors and actions retain the clear sans-serif pairing. */
-  body :is(button, input, select, textarea, .price, .f-price, .look-size__heading, .form__label),
-  body :is(button, .price, .f-price, .look-size__heading, .form__label) * {
+  /* Product cards are repeated navigation targets, so their names stay compact. */
+  body :is(.product-card__title, .look-card__copy, .cart-item__title),
+  body :is(.product-card__title, .look-card__copy, .cart-item__title) * {
     font-family: 'Vivnook Text', 'Helvetica Neue', Arial, sans-serif !important;
   }
+
+  /* Keep controls, technical details, dialogs and drawers in the reading face.
+     The editorial family is reserved for the page's primary content headings. */
+  body :is(
+    button, input, select, textarea,
+    .price, .f-price, .look-size__heading, .form__label,
+    .accordion, .accordion-details, .product__block--collapsible_tab,
+    .home-rebuild-hero,
+    cart-drawer, main-cart, .cart,
+    modal-component, dialog,
+    [role="dialog"],
+    [data-vivnook-fit-profile-root],
+    [data-vivnook-smart-size-chart]
+  ),
+  body :is(
+    button, .price, .f-price, .look-size__heading, .form__label,
+    .accordion, .accordion-details, .product__block--collapsible_tab,
+    .home-rebuild-hero,
+    cart-drawer, main-cart, .cart,
+    modal-component, dialog,
+    [role="dialog"],
+    [data-vivnook-fit-profile-root],
+    [data-vivnook-smart-size-chart]
+  ) * {
+    font-family: 'Vivnook Text', 'Helvetica Neue', Arial, sans-serif !important;
+  }
+  /* Preserve the identity card artwork's original pixel-font controls. */
+  body .vivnook-badge-actions :is([data-action="shuffle"], [data-action="claim"]),
+  body .vivnook-badge-actions :is([data-action="shuffle"], [data-action="claim"]) * {
+    font-family: 'Pixeltype', sans-serif !important;
+  }
+
+  /* Brand introductions use the editorial face, including in the footer. */
+  body .home-rebuild-hero__copy > :is(h1, p),
+  body .home-rebuild-hero__copy > :is(h1, p) *,
+  body .footer-block__heading,
+  body .footer-block__heading *,
+  body .footer-newsletter__description,
+  body .footer-newsletter__description *,
+  body .footer-image-box__text,
+  body .footer-image-box__text * {
+    font-family: 'Vivnook Editorial', Garamond, Georgia, serif !important;
+  }
+
+  /* Give product names enough presence alongside the existing price size. */
+  body product-info[id^="MainProduct"] .product__title {
+    font-size: 28px !important;
+  }
+  body .look-bundle__details h3,
+  body .look-bundle__details h3 * {
+    font-family: 'Vivnook Editorial', Garamond, Georgia, serif !important;
+  }
+  body .look-bundle__details h3 {
+    font-size: 26px !important;
+  }
+  body product-info .tops-look > h2,
+  body product-info .tops-look > h2 * {
+    font-family: Helvetica, Arial, sans-serif !important;
+  }
+  @media (max-width: 749px) {
+    body product-info[id^="MainProduct"] .product__title {
+      font-size: 24px !important;
+    }
+    body .look-bundle__details h3 {
+      font-size: 20px !important;
+    }
+  }
+
 }
