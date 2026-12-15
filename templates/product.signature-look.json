@@ -12,6 +12,7 @@
     "breadcrumbs": {
       "type": "breadcrumbs",
       "settings": {
+        "show_collection": false,
         "text_alignment": "start"
       }
     },
@@ -212,6 +213,7 @@
       ],
       "name": "Product + video split",
       "settings": {
+        "use_work_system_video": true,
         "aria_label": "Product and video feature",
         "product": "",
         "product_image": "shopify://shop_images/995064ab1f2b127152456aa091fa880d.png",
@@ -234,7 +236,6 @@
         "heading_weight": "400",
         "body_weight": "400",
         "button_weight": "400",
-        "use_work_system_video": true,
         "video_url": "",
         "media_overlay_text": "",
         "video_autoplay": true,
@@ -306,6 +307,54 @@
         "intro": "Introducing EverTrue™ textile technology. A luxury curation of high-performance healthcare textiles custom-engineered to breathe, stretch, and endure through the most high-intensity shifts. Where clinical utility meets an avant-garde silhouette.",
         "feature_image": "shopify://shop_images/c359fa3fbc8ea0fa28fa701d6a177dfa.webp",
         "right_image": "shopify://shop_images/the_look_p3.webp"
+      }
+    },
+    "179731652250ec6a80": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_verified_badge_cjYTEQ": {
+          "type": "shopify://apps/judge-me-reviews/blocks/verified_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_cjBR8X": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "judge_me_reviews_medals_AzDxFT": {
+          "type": "shopify://apps/judge-me-reviews/blocks/medals/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "judge_me_reviews_review_widget_9MaXFK": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        },
+        "judge_me_reviews_trust_badge_kykYPj": {
+          "type": "shopify://apps/judge-me-reviews/blocks/trust_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "structure": "default",
+            "color": "default",
+            "star": "default",
+            "alignment": "left"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_verified_badge_cjYTEQ",
+        "judge_me_reviews_preview_badge_cjBR8X",
+        "judge_me_reviews_medals_AzDxFT",
+        "judge_me_reviews_review_widget_9MaXFK",
+        "judge_me_reviews_trust_badge_kykYPj"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
       }
     },
     "signature_fabric_laboratory": {
@@ -474,6 +523,7 @@
     "main",
     "vivnook_product_video_split_fDkd7a",
     "vivnook_fabric_laboratory_LJ9GBV",
+    "179731652250ec6a80",
     "signature_fabric_laboratory",
     "signature_customer_review",
     "signature_finale_banner",
