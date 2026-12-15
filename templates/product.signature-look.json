@@ -318,6 +318,7 @@
         },
         "judge_me_reviews_preview_badge_cjBR8X": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
           "settings": {}
         },
         "judge_me_reviews_medals_AzDxFT": {
@@ -327,10 +328,10 @@
         "judge_me_reviews_review_widget_9MaXFK": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
-            "review_data": "sample_data",
+            "review_data": "real_data",
             "max_width": 1200,
             "show_shop_reviews": false,
-            "empty_state": "empty_widget"
+            "empty_state": "hide_widget"
           }
         },
         "judge_me_reviews_trust_badge_kykYPj": {
