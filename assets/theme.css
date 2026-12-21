@@ -2433,6 +2433,34 @@ button .button-icon,
   display: none;
   opacity: 0;
 }
+[data-look-add] > .loading__spinner {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+cart-drawer :is([is="cart-remove-item"], [data-signature-look-remove], [data-vivnook-embroidery-remove])[aria-busy="true"] > * {
+  visibility: hidden;
+}
+cart-drawer :is([is="cart-remove-item"], [data-signature-look-remove], [data-vivnook-embroidery-remove])[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.8rem;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  animation: cart-remove-spin 0.7s linear infinite;
+}
+
+@keyframes cart-remove-spin {
+  to { transform: rotate(360deg); }
+}
+
 .btn--loading > *:not(.loading__spinner) {
   opacity: 0;
 }

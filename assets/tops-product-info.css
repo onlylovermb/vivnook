@@ -1494,7 +1494,7 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
     white-space:nowrap!important;overflow:visible!important;flex:none!important;
   }
   body.product-template.fanny-pack .tops-look__footer [data-look-add]{
-    all:unset!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    all:unset!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
     grid-column:2!important;width:100%!important;height:40px!important;min-width:0!important;
     margin:0!important;padding:0 16px!important;box-sizing:border-box!important;
     border:0!important;border-radius:4px!important;background:#881337!important;color:#fff!important;

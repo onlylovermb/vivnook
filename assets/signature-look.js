@@ -372,7 +372,7 @@
     if (!form || !productInfo.contains(form)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    form.dispatchEvent(new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: submitButton }));
   }, true);
 
   window.addEventListener('submit', async (event) => {
@@ -403,7 +403,7 @@
       return;
     }
 
-    const submitButton = event.submitter || form.querySelector('[type="submit"]');
+    const submitButton = form.vivnookStickySubmitter || event.submitter || form.querySelector('.product-form__submit[name="add"]');
     const configuration = embroideryConfiguration(form);
     const embroiderySelected = hasEmbroidery(configuration);
     // Do not replace the live cart with a speculative summary before Shopify
@@ -413,6 +413,7 @@
     submitting = true;
     clearError(form);
     submitButton?.setAttribute('aria-disabled', 'true');
+    submitButton?.setAttribute('aria-busy', 'true');
     submitButton?.classList.add('btn--loading');
     try {
       // The embedded component data has already validated every selected
@@ -481,6 +482,7 @@
     } finally {
       submitting = false;
       submitButton?.removeAttribute('aria-disabled');
+      submitButton?.removeAttribute('aria-busy');
       submitButton?.classList.remove('btn--loading');
     }
   }, true);

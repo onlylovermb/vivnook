@@ -97,6 +97,8 @@
     if (!root.querySelector?.(ITEM_SELECTOR)) return;
     const containers = root.querySelectorAll?.('cart-items ul[role="list"], cart-items tbody') || [];
     containers.forEach((container) => {
+      // Keep the active control mounted until the removal refresh replaces its cart rows.
+      if (container.querySelector('[data-vivnook-embroidery-remove][aria-busy="true"]')) return;
       container.querySelectorAll(':scope > .vivnook-embroidery-cart__heading').forEach((heading) => heading.remove());
       const items = [...container.querySelectorAll(`:scope > ${ITEM_SELECTOR}`)];
       const groups = new Map();
@@ -257,13 +259,12 @@
   };
 
   const removeCurrentGroupMembers = async (groupId, scope, source) => {
-    if (removalPending) return;
-    removalPending = true;
     const region = source?.closest('cart-items');
+    if (removalPending || region?.hasAttribute('aria-busy')) return;
+    removalPending = true;
     region?.setAttribute('aria-busy', 'true');
     source?.setAttribute('aria-busy', 'true');
     source?.closest(CART_REGION_SELECTOR)?.querySelector('[data-vivnook-removal-error]')?.remove();
-    let removed = false;
     try {
       // Discounts and property changes can replace line keys. Read the server cart first.
       const response = await fetchWithTimeout(FoxTheme.routes.cart_url + '.js', {
@@ -285,14 +286,17 @@
         return properties._embroidery_service_type === scope;
       });
       if (!matching.length) throw new Error('Your bag has changed. Please reopen it and try again.');
+      const drawer = source?.closest('cart-drawer');
       const updates = Object.fromEntries(matching.map((item) => [item.key, 0]));
+      const body = drawer ? { updates, sections: [drawer.sectionId], sections_url: window.location.pathname } : { updates };
       const updateResponse = await fetchWithTimeout(FoxTheme.routes.cart_update_url, {
         ...FoxTheme.utils.fetchConfig('javascript'),
-        body: JSON.stringify({ updates }),
+        body: JSON.stringify(body),
       });
       const result = await updateResponse.json();
       if (!updateResponse.ok || result.errors) throw responseError(updateResponse, result, 'Unable to remove embroidery. Please try again.');
-      removed = true;
+      if (drawer) await drawer.refresh({ cart: result, sections: result.sections });
+      else document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
     } catch (error) {
       if (error.code !== 'VIVNOOK_CART_RATE_LIMITED') {
         console.error('Vivnook Embroidery removal failed.', error);
@@ -302,7 +306,6 @@
       removalPending = false;
       region?.removeAttribute('aria-busy');
       source?.removeAttribute('aria-busy');
-      if (removed) document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true, detail: { open: true } }));
     }
   };
 

@@ -49,6 +49,7 @@
     look.dataset.ready = 'true';
     const selects = [...look.querySelectorAll('[data-look-select]')];
     const add = look.querySelector('[data-look-add]');
+    const addLabel = add.querySelector('[data-look-add-label]');
     const status = look.querySelector('[data-look-status]');
     selects.forEach((select, index) => {
       [...select.options].forEach(option => {
@@ -100,7 +101,7 @@
       });
       look.querySelector('[data-look-total]').textContent = money(total);
       add.disabled = !available;
-      add.textContent = available ? 'Add The Look To Cart' : 'Selected Option Sold Out';
+      addLabel.textContent = available ? 'Add The Look To Cart' : 'Selected Option Sold Out';
     }
     selects.forEach(select => select.addEventListener('change', update));
     function syncLookToProductChoices() {
@@ -149,8 +150,12 @@
       () => setTimeout(syncLookToProductChoices, 80)
     );
     add.addEventListener('click', async () => {
-      if (add.disabled || selects.some(select => select.selectedOptions[0]?.dataset.available !== 'true')) return;
-      add.disabled = true; status.hidden = false; status.textContent = 'Adding your look…';
+      if (add.disabled || add.hasAttribute('aria-busy') || selects.some(select => select.selectedOptions[0]?.dataset.available !== 'true')) return;
+      add.setAttribute('aria-busy', 'true');
+      add.setAttribute('aria-disabled', 'true');
+      add.classList.add('btn--loading');
+      status.hidden = false;
+      status.textContent = 'Adding your look…';
       try {
         const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
           method:'POST', headers:{'Content-Type':'application/json'},
@@ -167,10 +172,13 @@
         else window.location.assign(FoxTheme.routes.cart_url);
         status.textContent = '';
         status.hidden = true;
-        update();
       } catch (error) {
         status.textContent = error.message;
         status.hidden = false;
+      } finally {
+        add.removeAttribute('aria-busy');
+        add.removeAttribute('aria-disabled');
+        add.classList.remove('btn--loading');
         update();
       }
     });

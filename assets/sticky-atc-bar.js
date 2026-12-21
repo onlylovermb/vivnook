@@ -137,7 +137,13 @@ if (!customElements.get('sticky-atc-bar')) {
                 curMainQty.value = curStickyQty;
                 curMainQty.dispatchEvent(new Event('change', { bubbles: true }));
               }
-              this.productFormActions?.requestSubmit();
+              if (!this.productFormActions) return;
+              this.productFormActions.vivnookStickySubmitter = this.sizeButton;
+              try {
+                this.productFormActions.requestSubmit();
+              } finally {
+                delete this.productFormActions.vivnookStickySubmitter;
+              }
             }
           }, true);
         }

@@ -169,10 +169,15 @@
     }
   };
 
-  const updateGroup = async (group, quantity) => {
-    if (updating) return;
+  const updateGroup = async (group, quantity, removeButton) => {
+    const cartItems = group.closest('cart-items');
+    if (updating || cartItems?.hasAttribute('aria-busy')) return;
     updating = true;
     group.setAttribute('aria-busy', 'true');
+    if (removeButton) {
+      removeButton.setAttribute('aria-busy', 'true');
+      cartItems?.setAttribute('aria-busy', 'true');
+    }
     try {
       const updates = {};
       group.querySelectorAll(MEMBER_SELECTOR).forEach((item) => {
@@ -181,7 +186,7 @@
       // Services are moved inside the same visual group and must follow its cart quantity.
       group.querySelectorAll('.cart-item[data-embroidery-role="service"][data-cart-item-key]').forEach((service) => {
         const isPerGroupService = service.dataset.embroideryServiceType === 'LOGO_DIGITIZATION';
-        updates[service.dataset.cartItemKey] = isPerGroupService ? 1 : quantity;
+        updates[service.dataset.cartItemKey] = isPerGroupService && quantity > 0 ? 1 : quantity;
       });
       const sections = [];
       document.documentElement.dispatchEvent(
@@ -193,13 +198,19 @@
       });
       const cart = await response.json();
       if (!response.ok || cart.errors) throw new Error(cart.description || cart.message || 'Unable to update THE LOOK.');
-      FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
+      const drawer = removeButton && group.closest('cart-drawer');
+      if (drawer) await drawer.refresh({ cart, sections: cart.sections });
+      else FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
     } catch (error) {
       window.alert(error.message || 'Unable to update THE LOOK. Please try again.');
       const input = group.querySelector('[data-signature-look-quantity]');
       if (input) input.value = input.defaultValue;
-      group.removeAttribute('aria-busy');
     } finally {
+      group.removeAttribute('aria-busy');
+      if (removeButton) {
+        removeButton.removeAttribute('aria-busy');
+        cartItems?.removeAttribute('aria-busy');
+      }
       updating = false;
     }
   };
@@ -226,9 +237,7 @@
     const remove = event.target.closest('[data-signature-look-remove]');
     if (!remove) return;
     event.preventDefault();
-    if (remove) {
-      updateGroup(group, 0);
-    }
+    updateGroup(group, 0, remove);
   });
 
   document.addEventListener('change', (event) => {

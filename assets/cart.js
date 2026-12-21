@@ -389,6 +389,7 @@ class CartItems extends HTMLElement {
   }
 
   updateQuantity(line, quantity, name, target) {
+    const removingFromDrawer = quantity === 0 && !target ? this.closest('cart-drawer') : null;
     this.showLoader(line);
 
     let sectionsToBundle = [];
@@ -402,9 +403,16 @@ class CartItems extends HTMLElement {
       sections: sectionsToBundle,
     });
 
-    fetch(`${FoxTheme.routes.cart_change_url}`, { ...FoxTheme.utils.fetchConfig(), ...{ body } })
-      .then((response) => response.json())
-      .then((parsedState) => {
+    return fetch(FoxTheme.routes.cart_change_url, { ...FoxTheme.utils.fetchConfig(), body })
+      .then(async (response) => {
+        const parsedState = await response.json();
+        if (removingFromDrawer) {
+          if (!response.ok || parsedState.errors) {
+            throw new Error(parsedState.description || parsedState.message || 'Unable to remove this item. Please try again.');
+          }
+          await removingFromDrawer.refresh({ cart: parsedState, sections: parsedState.sections });
+          return;
+        }
         FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, {
           sources: 'cart-items',
           cart: parsedState,
@@ -415,6 +423,10 @@ class CartItems extends HTMLElement {
       })
       .catch((error) => {
         console.log(error);
+        if (removingFromDrawer) window.alert(error.message || 'Unable to update your bag. Please try again.');
+      })
+      .finally(() => {
+        if (removingFromDrawer && this.isConnected) this.hideLoader(line);
       });
   }
 
@@ -452,11 +464,19 @@ class CartRemoveItem extends HTMLAnchorElement {
   constructor() {
     super();
 
-    this.addEventListener('click', (event) => {
+    this.addEventListener('click', async (event) => {
       event.preventDefault();
 
       const cartItems = this.closest('cart-items');
-      cartItems.updateQuantity(this.dataset.index, 0);
+      if (!cartItems || this.hasAttribute('aria-busy') || cartItems.hasAttribute('aria-busy')) return;
+      this.setAttribute('aria-busy', 'true');
+      cartItems.setAttribute('aria-busy', 'true');
+      try {
+        await cartItems.updateQuantity(this.dataset.index, 0);
+      } finally {
+        this.removeAttribute('aria-busy');
+        cartItems.removeAttribute('aria-busy');
+      }
     });
   }
 }
