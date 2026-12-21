@@ -1114,11 +1114,18 @@
                 action="{{ routes.cart_url }}"
                 method="POST"
                 novalidate
-                class="drawer__footer-buttons flex flex-wrap gap-2"
+                class="drawer__footer-buttons cart-drawer__checkout gap-2"
               >
-                <button class="btn btn--primary flex-5" type="submit" name="checkout" data-drawer-checkout>
-                  Proceed to Check Out
+                <button
+                  class="btn btn--primary"
+                  type="submit"
+                  name="checkout"
+                  aria-label="Proceed to Check Out"
+                  data-drawer-checkout
+                >
+                  <span class="cart-drawer__checkout-label">Proceed to Check Out</span>
                 </button>
+                {%- render 'loading-spinner', class: 'loading__spinner cart-drawer__checkout-spinner' -%}
                 <p class="w-full text-sm" data-checkout-status role="status" hidden></p>
               </form>
             </div>

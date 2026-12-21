@@ -144,6 +144,30 @@
   line-height: 1.25;
 }
 
+.cart-drawer__checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cart-drawer__checkout > [data-drawer-checkout],
+.cart-drawer__checkout > .cart-drawer__checkout-spinner {
+  grid-area: 1 / 1;
+}
+/* Easify can replace the checkout button's contents while it prepares checkout. */
+.cart-drawer__checkout > .cart-drawer__checkout-spinner {
+  display: none;
+  position: relative;
+  place-self: center;
+  z-index: 2;
+  color: #fff;
+  pointer-events: none;
+}
+.cart-drawer__checkout > [data-drawer-checkout]:is([aria-busy="true"], .tpo-btn-checkout:disabled, .tpo-btn-checkout:has(.lds-ring)) ~ .cart-drawer__checkout-spinner {
+  display: flex;
+}
+.cart-drawer__checkout > [data-drawer-checkout]:is([aria-busy="true"], .tpo-btn-checkout:disabled, .tpo-btn-checkout:has(.lds-ring)) :is(.cart-drawer__checkout-label, .lds-ring) {
+  visibility: hidden;
+}
+
 .cart-item__media {
   flex: 0 0 10rem;
 }
