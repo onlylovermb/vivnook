@@ -321,18 +321,6 @@
     };
   };
 
-  const waitForCartRefresh = () => new Promise((resolve) => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      document.removeEventListener('cart:updated', finish);
-      resolve();
-    };
-    document.addEventListener('cart:updated', finish, { once: true });
-    window.setTimeout(finish, CART_REQUEST_TIMEOUT_MS);
-  });
-
   const logoVariantId = (form, logo) => getPositiveInteger(
     logo.serviceType === 'fullColor' ? form.dataset.vivnookEmbroideryLogoFullColorVariantId : form.dataset.vivnookEmbroideryLogoBwVariantId,
     'LOGO embroidery service variant'
@@ -387,13 +375,12 @@
 
   const refreshAndOpenCart = async (form, parsedState) => {
     form.dispatchProductAddedEvent(parsedState);
-    form.showCartDrawer();
-    const refreshed = waitForCartRefresh();
-    document.dispatchEvent(new CustomEvent('cart:refresh', {
-      bubbles: true,
-      detail: { open: true },
-    }));
-    await refreshed;
+    const drawer = form.cartDrawerElement;
+    if (!drawer?.refreshAfterAdd) {
+      window.location.assign(FoxTheme.routes.cart_url);
+      return;
+    }
+    if (await drawer.refreshAfterAdd(parsedState, { open: false })) form.showCartDrawer();
   };
 
   const runStandardEmbroideryTransaction = async (form, config, configuration) => {
@@ -402,7 +389,7 @@
       if (!(config.body instanceof FormData)) {
         throw new Error('The product form could not prepare the cart request. Please refresh and try again.');
       }
-      const request = buildCartRequest(form, config.body, configuration, { includeSections: false });
+      const request = buildCartRequest(form, config.body, configuration);
       const requestConfig = FoxTheme.utils.fetchConfig('javascript');
       requestConfig.headers['X-Requested-With'] = 'XMLHttpRequest';
       requestConfig.body = JSON.stringify(request);
@@ -448,7 +435,6 @@
         groupId,
         includeLogo: false,
         allowGarmentOnly: true,
-        includeSections: false,
       });
       const stageTwoConfig = FoxTheme.utils.fetchConfig('javascript');
       stageTwoConfig.headers['X-Requested-With'] = 'XMLHttpRequest';

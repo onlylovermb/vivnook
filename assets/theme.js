@@ -2045,7 +2045,7 @@ class ProductsBundle extends HTMLElement {
     const body = JSON.stringify({
       ...items,
       sections: sectionsToBundle,
-      section_url: window.pathname,
+      sections_url: window.location.pathname,
     });
 
     fetch(`${FoxTheme.routes.cart_add_url}`, { ...FoxTheme.utils.fetchConfig('javascript'), ...{ body } })
@@ -2064,20 +2064,12 @@ class ProductsBundle extends HTMLElement {
             })
           );
         } else {
-          const cartJson = await (
-            await fetch(`${FoxTheme.routes.cart_url}`, { ...FoxTheme.utils.fetchConfig() })
-          ).json();
-          cartJson['sections'] = parsedState['sections'];
-
-          FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart: cartJson });
-          document.dispatchEvent(
-            new CustomEvent('product-ajax:added', {
-              detail: {
-                product: parsedState,
-              },
-            })
-          );
-          this.cartDrawerElement && this.cartDrawerElement.show(this.lastClickedElement);
+          document.dispatchEvent(new CustomEvent('product-ajax:added', { detail: { product: parsedState } }));
+          if (this.cartDrawerElement?.refreshAfterAdd) {
+            await this.cartDrawerElement.refreshAfterAdd(parsedState, { trigger: this.lastClickedElement });
+          } else {
+            window.location.assign(FoxTheme.routes.cart_url);
+          }
         }
       })
       .catch((e) => {
@@ -2727,15 +2719,13 @@ class ProductForm extends HTMLFormElement {
           return;
         }
 
-        const cartJson = await (
-          await fetch(`${FoxTheme.routes.cart_url}`, { ...FoxTheme.utils.fetchConfig('json', 'GET') })
-        ).json();
-        cartJson['sections'] = parsedState['sections'];
-
-        this.updateCartState(cartJson);
         this.dispatchProductAddedEvent(parsedState);
-
-        this.showCartDrawer();
+        const drawer = this.cartDrawerElement;
+        if (drawer?.refreshAfterAdd) {
+          if (await drawer.refreshAfterAdd(parsedState, { open: false })) this.showCartDrawer();
+        } else {
+          window.location.assign(FoxTheme.routes.cart_url);
+        }
       })
       .catch((error) => {
         console.log(error);

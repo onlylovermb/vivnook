@@ -15,13 +15,6 @@
     }
 
   });
-  const cartRequest = async () => {
-    const response = await fetch(`${FoxTheme.routes.cart_url}.js?_=${Date.now()}`, {
-      credentials: 'same-origin', cache: 'no-store'
-    });
-    if (!response.ok) throw new Error('Unable to refresh your cart.');
-    return response.json();
-  };
   function enhance() {
     const root = document.querySelector(selector);
     if (!root) return;
@@ -161,17 +154,17 @@
       try {
         const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
           method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({items:selects.map(select => ({id:Number(select.value),quantity:1}))})
+          body: JSON.stringify({
+            items: selects.map(select => ({ id: Number(select.value), quantity: 1 })),
+            sections: document.querySelector('cart-drawer')?.sectionId,
+            sections_url: window.location.pathname,
+          })
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || 'Unable to add the look. Please try again.');
-        const cart = await cartRequest();
-        FoxTheme.pubsub?.publish?.(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
-        document.querySelector('cart-drawer')?.setActiveElement?.(add);
-        document.dispatchEvent(new CustomEvent('cart:refresh', {
-          bubbles: true,
-          detail: { open: true },
-        }));
+        const drawer = document.querySelector('cart-drawer');
+        if (drawer?.refreshAfterAdd) await drawer.refreshAfterAdd(data, { trigger: add });
+        else window.location.assign(FoxTheme.routes.cart_url);
         status.textContent = '';
         status.hidden = true;
         update();

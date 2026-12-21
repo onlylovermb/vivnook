@@ -22,12 +22,17 @@ class CartDrawer extends DrawerComponent {
 
     document.addEventListener('cart:grouped-sections', this.getSectionToRenderListener);
     document.addEventListener('cart:refresh', this.onCartRefreshListener);
+    this.addEventListener('submit', this.onCheckoutSubmit);
+    window.addEventListener('pageshow', this.resetCheckout);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('cart:grouped-sections', this.getSectionToRenderListener);
     document.removeEventListener('cart:refresh', this.onCartRefreshListener);
+    this.removeEventListener('submit', this.onCheckoutSubmit);
+    window.removeEventListener('pageshow', this.resetCheckout);
+    this.resetCheckout();
   }
 
   getSectionToRender(event) {
@@ -42,71 +47,115 @@ class CartDrawer extends DrawerComponent {
     }
   }
 
-  async onCartRefresh(event) {
-    // const cartId = `CartDrawer-${this.sectionId}`;
+  setCheckoutStatus(message = '') {
+    const status = this.querySelector('[data-checkout-status]');
+    if (!status) return;
+    status.textContent = message;
+    status.hidden = !message;
+  }
 
-    // const cartElement = document.getElementById(cartId);
-    // if (!cartElement) return;
+  resetCheckout = () => {
+    this.checkoutPending = false;
+    window.clearTimeout(this.checkoutTimer);
+    this.querySelector('button[name="checkout"]')?.removeAttribute('aria-busy');
+    this.setCheckoutStatus();
+  };
 
-    // try {
-    //   const response = await fetch(`${FoxTheme.routes.root_url}?section_id=${this.sectionId}`);
-    //   const responseText = await response.text();
+  onCheckoutSubmit = (event) => {
+    const button = event.target.querySelector('[data-drawer-checkout]');
+    if (!button || event.defaultPrevented) return;
+    if (this.checkoutPending) {
+      event.preventDefault();
+      return;
+    }
+    if (this.cartRefreshPending || this.querySelector('cart-items[aria-busy="true"], cart-items .btn--loading')) {
+      event.preventDefault();
+      this.setCheckoutStatus('Your bag is updating. Please try again in a moment.');
+      return;
+    }
+    // Keep the submitter enabled so its checkout field reaches Shopify.
+    this.checkoutPending = true;
+    button.setAttribute('aria-busy', 'true');
+    this.setCheckoutStatus('Taking you to checkout…');
+    this.checkoutTimer = window.setTimeout(() => {
+      this.resetCheckout();
+      this.setCheckoutStatus('Checkout is taking longer than expected. Please try again.');
+    }, 15000);
+  };
 
-    //   const parser = new DOMParser();
-    //   const parsedHTML = parser.parseFromString(responseText, 'text/html');
+  async getCartDrawerContent(html, options) {
+    const parser = new DOMParser();
+    const key = this.sectionId;
+    const readSection = (markup) => parser.parseFromString(markup, 'text/html')
+      .getElementById(`CartDrawer-${key}`);
+    const bundled = html && readSection(html);
+    if (bundled) return bundled.innerHTML;
 
-    //   const newCartContent = parsedHTML.getElementById(cartId).innerHTML;
-    //   cartElement.innerHTML = newCartContent;
+    const response = await fetch(`${FoxTheme.routes.root_url}?section_id=${key}&_=${Date.now()}`, options);
+    if (response.ok) {
+      const section = readSection(await response.text());
+      if (section) return section.innerHTML;
+    }
 
-    //   if (event.detail && event.detail.open === true) {
-    //     this.show();
-    //   }
-    // } catch (error) {
-    //   console.error('Error refreshing cart:', error);
-    // }
+    // Development previews can render a different section ID on each request.
+    // Use the current storefront markup if Shopify cannot render this ID alone.
+    const page = await fetch(FoxTheme.routes.root_url, options);
+    if (!page.ok) throw new Error('Failed to load cart drawer');
+    const drawer = parser.parseFromString(await page.text(), 'text/html').querySelector('cart-drawer');
+    const sourceId = drawer?.getAttribute('data-section-id');
+    const section = drawer?.querySelector('.drawer__content[id^="CartDrawer-"]');
+    if (!sourceId || !section) throw new Error('Cart drawer section not found');
+    return section.innerHTML.replaceAll(sourceId, key);
+  }
 
+  async refresh({ cart, sections, open = false, trigger = null } = {}) {
+    const requestId = ++this.cartRefreshRequest;
+    this.cartRefreshPending = true;
     try {
-      const requestId = ++this.cartRefreshRequest;
-      // Fetch both HTML and JSON data in parallel for better performance
-      const refreshToken = Date.now();
-      const [htmlResponse, cartResponse] = await Promise.all([
-        fetch(`${FoxTheme.routes.root_url}?section_id=${this.sectionId}&_=${refreshToken}`, { cache: 'no-store' }),
-        fetch(`${FoxTheme.routes.cart_url}.js?_=${refreshToken}`, { cache: 'no-store', credentials: 'same-origin' }),
+      const key = this.sectionId;
+      const stamp = Date.now();
+      const options = { cache: 'no-store', credentials: 'same-origin', signal: AbortSignal.timeout(15000) };
+      const [cartData, sectionContent] = await Promise.all([
+        cart ?? fetch(`${FoxTheme.routes.cart_url}.js?_=${stamp}`, options).then((response) => {
+          if (!response.ok) throw new Error('Failed to load cart data');
+          return response.json();
+        }),
+        this.getCartDrawerContent(sections?.[key], options),
       ]);
+      if (requestId !== this.cartRefreshRequest) return false;
 
-      if (!htmlResponse.ok || !cartResponse.ok) {
-        throw new Error('Failed to fetch cart data');
-      }
+      cartData.sections = { ...sections, [key]: sectionContent };
+      FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart: cartData });
+      if (open && !this.open) this.show(trigger);
+      return true;
+    } finally {
+      if (requestId === this.cartRefreshRequest) this.cartRefreshPending = false;
+    }
+  }
 
-      const [responseText, cartData] = await Promise.all([htmlResponse.text(), cartResponse.json()]);
-
-      // Cart actions can finish out of order. Only the newest refresh is
-      // allowed to replace the drawer, so its quantity, price and item count
-      // always come from one cart revision.
-      if (requestId !== this.cartRefreshRequest) return;
-
-      const parser = new DOMParser();
-      const parsedHTML = parser.parseFromString(responseText, 'text/html');
-      const sectionToRender = parsedHTML.getElementById(`CartDrawer-${this.sectionId}`);
-
-      if (!sectionToRender) {
-        console.warn('Cart drawer section not found in response');
-        return;
-      }
-
-      // Add sections data to cartData for pubsub system
-      cartData.sections = {};
-      cartData.sections[this.sectionId] = sectionToRender.innerHTML;
-
-      FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, {
-        cart: cartData,
+  async refreshAfterAdd(result, options = {}) {
+    try {
+      return await this.refresh({
+        cart: typeof result.item_count === 'number' ? result : undefined,
+        sections: result.sections,
+        open: true,
+        ...options,
       });
+    } catch (error) {
+      // Shopify accepted the add. Recover via the native cart page instead of
+      // prompting a second add or displaying a stale drawer.
+      console.error('Unable to render the updated cart drawer:', error);
+      window.location.assign(FoxTheme.routes.cart_url);
+      return false;
+    }
+  }
 
-      if (event.detail && event.detail.open === true) {
-        this.show();
-      }
+  async onCartRefresh(event) {
+    try {
+      await this.refresh({ open: event.detail?.open === true });
     } catch (error) {
       console.error('Error refreshing cart:', error);
+      this.setCheckoutStatus('Unable to refresh your bag. Please reopen it or refresh the page.');
     }
   }
 }

@@ -223,27 +223,10 @@
   const verifyAvailability = (selection) => Object.values(selection)
     .every((variant) => variant?.available === true);
   const refreshCart = async (result, submitButton) => {
-    const cartResponse = await fetch(ajaxRoute(FoxTheme.routes.cart_url), FoxTheme.utils.fetchConfig('json', 'GET'));
-    if (!cartResponse.ok) throw new Error('THE LOOK was added, but the cart could not be refreshed.');
-    const cart = await cartResponse.json();
-    cart.sections = result.sections || {};
-    FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
     document.dispatchEvent(new CustomEvent('product-ajax:added', { detail: { product: result } }));
-    const openCartDrawer = () => {
-      const cartDrawer = document.querySelector('cart-drawer');
-      if (cartDrawer) {
-        cartDrawer.show(submitButton);
-        return true;
-      }
-      return false;
-    };
-    const hasCartDrawer = Boolean(document.querySelector('cart-drawer'));
-    if (!openCartDrawer() && FoxTheme.settings.cartType === 'page') window.location.assign(FoxTheme.routes.cart_url);
-    else if (!hasCartDrawer) window.requestAnimationFrame(openCartDrawer);
-    document.dispatchEvent(new CustomEvent('cart:refresh', {
-      bubbles: true,
-      detail: { open: hasCartDrawer },
-    }));
+    const drawer = document.querySelector('cart-drawer');
+    if (drawer?.refreshAfterAdd) await drawer.refreshAfterAdd(result, { trigger: submitButton });
+    else window.location.assign(FoxTheme.routes.cart_url);
   };
 
   const embroideryConfiguration = (form) => form.vivnookEmbroideryConfiguration ||
@@ -453,6 +436,7 @@
       if (embroiderySelected && !groupId) throw new Error('Embroidery is still loading. Please try again.');
       const items = buildCartItems(form, selection, configuration, bundleInstance, bundleSignature, groupId);
       let logoLineKey = '';
+      let committed = false;
       const sections = [];
       document.documentElement.dispatchEvent(
         new CustomEvent('cart:grouped-sections', { bubbles: true, detail: { sections } })
@@ -480,11 +464,12 @@
         if (!response.ok || result.status) {
           throw new Error(result.description || result.message || 'Unable to add THE LOOK to your cart.');
         }
+        committed = true;
         pendingCart?.update('Finalizing your cart…');
         await refreshCart(result, submitButton);
         pendingCart?.finish();
       } catch (error) {
-        if (logoLineKey) {
+        if (logoLineKey && !committed) {
           try { await window.VivnookEmbroideryPhase0.rollbackLogo(logoLineKey, groupId); }
           catch (rollbackError) { console.error('Vivnook Signature Look LOGO rollback failed.', rollbackError); }
         }
