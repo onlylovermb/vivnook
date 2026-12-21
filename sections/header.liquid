@@ -55,6 +55,12 @@
 -%}
 
 {% style %}
+  {% if request.page_type == 'index' %}
+    .index-template {
+      --home-header-height-desktop: {{ section.settings.height_desktop }}px;
+      --home-header-height-mobile: {{ section.settings.height_mobile }}px;
+    }
+  {% endif %}
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;

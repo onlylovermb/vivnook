@@ -1,3 +1,11 @@
+{% if request.page_type == 'index' %}
+  {% style %}
+    .index-template {
+      --home-announcement-height-desktop: {{ section.settings.height_desktop }}px;
+      --home-announcement-height-mobile: {{ section.settings.height_mobile }}px;
+    }
+  {% endstyle %}
+{% endif %}
 <div
   data-section-index="{{ section.index }}"
   class="announcement-bar color-{{ section.settings.color_scheme }} page-width section--padding"
