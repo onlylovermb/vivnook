@@ -21,7 +21,7 @@
   const emptyState = () => ({
     version: VERSION,
     profile: { name: '', height_cm: null, weight_kg: null, waist_cm: null, bust_cm: null, hip_cm: null, inseam_cm: null, updated_at: null },
-    preferences: { length_unit: 'cm', weight_unit: 'kg' },
+    preferences: { length_unit: 'in', weight_unit: 'lb' },
   });
   const finitePositive = (value) => Number.isFinite(Number(value)) && Number(value) > 0;
   const normalize = (candidate) => {
@@ -30,8 +30,8 @@
     state.profile.name = typeof candidate.profile.name === 'string' ? candidate.profile.name.slice(0, 80) : '';
     METRIC_FIELDS.forEach((key) => { state.profile[key] = finitePositive(candidate.profile[key]) ? Number(candidate.profile[key]) : null; });
     state.profile.updated_at = typeof candidate.profile.updated_at === 'string' ? candidate.profile.updated_at : null;
-    state.preferences.length_unit = candidate.preferences?.length_unit === 'in' ? 'in' : 'cm';
-    state.preferences.weight_unit = candidate.preferences?.weight_unit === 'lb' ? 'lb' : 'kg';
+    state.preferences.length_unit = candidate.preferences?.length_unit === 'cm' ? 'cm' : 'in';
+    state.preferences.weight_unit = candidate.preferences?.weight_unit === 'kg' ? 'kg' : 'lb';
     return state;
   };
   const load = () => {

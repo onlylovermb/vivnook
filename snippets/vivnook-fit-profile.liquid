@@ -42,12 +42,12 @@
             <h2 class="h2">Your Fit Profile</h2>
             <div class="vivnook-fit-profile__units" aria-label="Measurement units">
               <div class="vivnook-fit-profile__unit-toggle" role="group" aria-label="Length unit" data-vivnook-length-unit>
-                <button type="button" data-vivnook-unit-value="in" aria-pressed="false">IN</button>
-                <button type="button" data-vivnook-unit-value="cm" aria-pressed="true">CM</button>
+                <button type="button" data-vivnook-unit-value="in" aria-pressed="true">IN</button>
+                <button type="button" data-vivnook-unit-value="cm" aria-pressed="false">CM</button>
               </div>
               <div class="vivnook-fit-profile__unit-toggle" role="group" aria-label="Weight unit" data-vivnook-weight-unit>
-                <button type="button" data-vivnook-unit-value="lb" aria-pressed="false">LB</button>
-                <button type="button" data-vivnook-unit-value="kg" aria-pressed="true">KG</button>
+                <button type="button" data-vivnook-unit-value="lb" aria-pressed="true">LB</button>
+                <button type="button" data-vivnook-unit-value="kg" aria-pressed="false">KG</button>
               </div>
             </div>
           </div>
@@ -62,7 +62,7 @@
                 <span>{{ field[1] }}{% if field[0] == 'height' or field[0] == 'weight' or field[0] == 'waist' %} <span class="vivnook-fit-profile__required" aria-hidden="true">*</span>{% endif %}</span>
                 <span class="vivnook-fit-profile__input">
                   <input name="{{ field[0] }}" type="number" min="0.1" step="any" inputmode="decimal"{% if field[0] == 'height' or field[0] == 'weight' or field[0] == 'waist' %} required{% endif %}>
-                  <span data-vivnook-unit-for="{{ field[0] }}">{% if field[0] == 'weight' %}KG{% else %}CM{% endif %}</span>
+                  <span data-vivnook-unit-for="{{ field[0] }}">{% if field[0] == 'weight' %}LB{% else %}IN{% endif %}</span>
                 </span>
               </label>
             {%- endfor -%}

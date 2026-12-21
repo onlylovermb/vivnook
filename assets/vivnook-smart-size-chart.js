@@ -102,9 +102,9 @@
     constructor(root) {
       this.root = root;
       this.kind = root.dataset.defaultKind === 'pant' ? 'pant' : 'top';
-      this.region = 'au';
-      this.unit = window.VivnookFitProfile?.load().preferences.length_unit || 'cm';
-      this.weightUnit = window.VivnookFitProfile?.load().preferences.weight_unit || 'kg';
+      this.region = 'us';
+      this.unit = window.VivnookFitProfile?.load().preferences.length_unit || 'in';
+      this.weightUnit = window.VivnookFitProfile?.load().preferences.weight_unit || 'lb';
       root.querySelector('[data-vivnook-chart-region]').addEventListener('change', (event) => { this.region = event.target.value; this.renderTable(); });
       root.querySelectorAll('[data-vivnook-chart-unit]').forEach((button) => button.addEventListener('click', () => {
         this.unit = button.dataset.vivnookChartUnit === 'in' ? 'in' : 'cm';
