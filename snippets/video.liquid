@@ -3,6 +3,16 @@
   assign fetchpriority = fetchpriority | default: 'auto'
   assign sizes = sizes | default: 'min(100vw, var(--page-width))'
   assign widths = '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200'
+  assign poster_width = 1000
+  if optimized_product_video
+    assign mp4_sources = video.sources | where: 'format', 'mp4' | sort: 'height'
+    assign optimized_source = mp4_sources.first
+    for source in mp4_sources
+      if source.height <= 720
+        assign optimized_source = source
+      endif
+    endfor
+  endif
 
   # Allow override video url type and id
   if video_url != blank
@@ -27,7 +37,10 @@
 
   capture poster
     if preview_image != blank
-      echo preview_image | image_url: width: preview_image.width | image_tag: loading: loading, fetchpriority: fetchpriority, sizes: sizes, widths: widths, is: 'image-lazy', alt: alt
+      unless optimized_product_video
+        assign poster_width = preview_image.width
+      endunless
+      echo preview_image | image_url: width: poster_width | image_tag: loading: loading, fetchpriority: fetchpriority, sizes: sizes, widths: widths, is: 'image-lazy', alt: alt
     else
       echo 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg'
     endif
@@ -47,8 +60,24 @@
     {{- poster -}}
     <template>
       {%- if replacement_video_url != blank -%}
-        <video src="{{ replacement_video_url | escape }}" playsinline autoplay{% if muted %} muted{% endif %}{% if loop %} loop{% endif %}{% if controls %} controls{% endif %} preload="none"></video>
+        <video src="{{ replacement_video_url | escape }}" playsinline autoplay{% if muted %} muted{% endif %}{% if loop %} loop{% endif %}{% if controls %} controls{% endif %} preload="metadata" poster="{{ preview_image | image_url: width: 1000 }}"></video>
       {%- elsif video != blank -%}
+        {%- if optimized_product_video and optimized_source != blank -%}
+          <video
+            playsinline
+            {% if muted %}muted{% endif %}
+            {% if autoplay %}autoplay{% endif %}
+            {% if loop %}loop{% endif %}
+            {% if controls %}controls{% endif %}
+            preload="metadata"
+            poster="{{ preview_image | image_url: width: 1000 }}"
+            width="{{ video.preview_image.width }}"
+            height="{{ video.preview_image.height }}"
+            aria-label="{{ video_alt | escape }}"
+          >
+            <source src="{{ optimized_source.url | escape }}" type="{{ optimized_source.mime_type | escape }}">
+          </video>
+        {%- else -%}
         {{-
           video
           | video_tag:
@@ -60,6 +89,7 @@
             preload: 'none',
             image_size: '2000x'
         -}}
+        {%- endif -%}
       {%- elsif video_url_type == 'youtube' or video_url_type == 'vimeo' -%}
         {%- if video_url_type == 'youtube' -%}
           <iframe

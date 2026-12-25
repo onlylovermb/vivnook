@@ -99,6 +99,10 @@
         {%- endif -%}
       {%- when 'video' -%}
         {%- liquid
+          assign optimized_product_video = false
+          if product.template_suffix == 'fanny-pack' or product.handle contains 'fanny'
+            assign optimized_product_video = true
+          endif
           assign replacement_video_url = nil
           if media.id == 46646754508915
             assign replacement_video_url = 'fanny-signature-utility.mp4' | asset_url
@@ -114,6 +118,10 @@
         {%- render 'video',
           video: media,
           replacement_video_url: replacement_video_url,
+          optimized_product_video: optimized_product_video,
+          loading: image_loading,
+          fetchpriority: fetchpriority,
+          sizes: sizes,
           muted: true,
           autoplay: true,
           controls: true,
