@@ -16,6 +16,21 @@
   assign sizes = 'XS,S,M,L,XL,2XL' | split: ','
   assign selected_color = product.selected_or_first_available_variant.option1 | default: 'Black'
 -%}
+<style>
+  [data-look-components] .look-card { position: relative; }
+  [data-look-components] .look-card__details::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer;
+    border-radius: inherit;
+  }
+  [data-look-components] .look-card:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
 <div class="look-components" data-look-components>
   {%- for kind in kinds -%}
     {%- liquid
@@ -66,7 +81,7 @@
           {%- if component.metafields.reviews.rating_count.value > 0 -%}
             <p class="look-card__reviews">{{ component.metafields.reviews.rating.value }} ★ · {{ component.metafields.reviews.rating_count.value }} Reviews</p>
           {%- endif -%}
-          <a href="{{ component.url }}">View Details<span class="visually-hidden">: {{ component.title | escape }}</span></a>
+          <a class="look-card__details" href="{{ component.url }}">View Details<span class="visually-hidden">: {{ component.title | escape }}</span></a>
         </div>
       </div>
       {%- unless kind == 'bag' -%}
