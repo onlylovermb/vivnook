@@ -165,6 +165,7 @@
         },
         "custom_liquid_Hi6AHB": {
           "type": "custom_liquid",
+          "disabled": true,
           "settings": {
             "custom_liquid": "{% render 'tops-shop-the-look' %}"
           }
