@@ -101,7 +101,7 @@
       });
       look.querySelector('[data-look-total]').textContent = money(total);
       add.disabled = !available;
-      addLabel.textContent = available ? 'Add The Look To Cart' : 'Selected Option Sold Out';
+      addLabel.textContent = available ? 'Add The Set To Cart' : 'Selected Option Sold Out';
     }
     selects.forEach(select => select.addEventListener('change', update));
     function syncLookToProductChoices() {
