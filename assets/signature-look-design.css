@@ -1411,3 +1411,9 @@ html body product-info:is([data-url*="scrub-top"], [data-url*="scrub-pants"], [d
   }
 }
 
+
+/* Keep fit preferences hidden until the saved body profile is complete. */
+html body product-info .vivnook-inline-size-reference[hidden],
+html body [data-look-design] .vivnook-inline-size-reference[hidden] {
+  display: none !important;
+}
