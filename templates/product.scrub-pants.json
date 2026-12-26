@@ -72,7 +72,7 @@
         "custom_liquid_zbtydg": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<style>.vivnook-fit-profile__hint,[data-vivnook-fit-hint]{display:none!important;}</style>"
+            "custom_liquid": "<style>product-info[data-url*='scrub-pants'] .globo_color_swatch_bundle_combo{display:none!important}.vivnook-fit-profile__hint,[data-vivnook-fit-hint]{display:none!important;}</style>"
           }
         },
         "buy_buttons": {
