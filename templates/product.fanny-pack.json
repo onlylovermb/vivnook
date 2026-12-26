@@ -12,6 +12,7 @@
     "breadcrumbs": {
       "type": "breadcrumbs",
       "settings": {
+        "show_collection": false,
         "text_alignment": "start"
       }
     },
@@ -162,12 +163,6 @@
             "default_open": false
           }
         },
-        "shop-the-look": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% render 'tops-shop-the-look' %}"
-          }
-        },
         "addons": {
           "type": "addons",
           "settings": {
@@ -194,7 +189,6 @@
         "collapsible-row-1",
         "collapsible-row-2",
         "collapsible-row-3",
-        "shop-the-look",
         "addons"
       ],
       "custom_css": [
