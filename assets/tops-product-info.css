@@ -74,12 +74,12 @@
 
 @media (min-width:1024px){
   /* Keep product title 3px below the gallery top, matching both product pages. */
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__info-wrapper,
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__info-wrapper,
   product-info[data-url="/products/scrub-top"] .product__info-wrapper{align-self:start!important;margin-top:0!important;padding-top:0!important;}
   /* Align both product titles to the blue reference line at the gallery top. */
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--title,
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--title,
   product-info[data-url="/products/scrub-top"] .product__block--title{margin-top:0!important;padding-top:0!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]){margin-top:0!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]){margin-top:0!important;}
 }
 
 product-info[data-url="/products/scrub-top"] .product__title{font-size:28px;font-weight:700;line-height:1.2;}
@@ -291,125 +291,125 @@ product-info[data-url="/products/scrub-top"] .tops-quantity__menu button{height:
 }
 
 /* Fanny Pack follows the same compact purchase treatment as the reference pages. */
-product-info[data-url="/products/fanny-bag"],product-info[data-url="/products/fanny-pack"]{--tops-scale:1;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--variant_picker{padding-bottom:16px;margin-bottom:16px;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product-form__buttons{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:12px;padding-top:0;margin-top:32px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product-form__quantity{display:block!important;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product-form__quantity .quantity,product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product-form__submit{height:47px;min-height:47px;border-radius:4px!important;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product-form__submit{background:#881337!important;color:#fff!important;font-weight:700;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-shipping{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin:0 0 30px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-shipping a{text-decoration:underline;white-space:nowrap;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--collapsible_tab{margin:0!important;background:#f4f4f4;padding:0 28px!important;border:0!important;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--collapsible_tab:first-of-type{border-radius:4px 4px 0 0;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--collapsible_tab:last-of-type{border-radius:0 0 4px 4px;padding-bottom:20px!important;}
+product-info:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),product-info[data-url="/products/fanny-pack"]{--tops-scale:1;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--variant_picker{padding-bottom:16px;margin-bottom:16px;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product-form__buttons{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:12px;padding-top:0;margin-top:32px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product-form__quantity{display:block!important;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product-form__quantity .quantity,product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product-form__submit{height:47px;min-height:47px;border-radius:4px!important;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product-form__submit{background:#881337!important;color:#fff!important;font-weight:700;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-shipping{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin:0 0 30px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-shipping a{text-decoration:underline;white-space:nowrap;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--collapsible_tab{margin:0!important;background:#f4f4f4;padding:0 28px!important;border:0!important;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--collapsible_tab:first-of-type{border-radius:4px 4px 0 0;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--collapsible_tab:last-of-type{border-radius:0 0 4px 4px;padding-bottom:20px!important;}
 
 /* Keep the fanny pack bundle visually identical to The Look bundle. */
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look h2{font-size:23px;font-weight:700;margin:0 0 24px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__panel{background:#f4f4f4;border-radius:5px;padding:16px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__item{min-width:0;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:5px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__item h3{text-align:center;font-size:14px;line-height:1.2;font-weight:700;min-height:34px;margin:12px 0 8px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__item>a:not(:first-child){display:block;text-align:center;font-size:14px;text-decoration:underline;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__item select{width:100%;border:1px solid #888;border-radius:4px;background:transparent;padding:7px 24px 7px 5px;margin-top:12px;font-size:13px;text-align:center;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:14px;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-look__footer strong{font-weight:400;}
-product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) [data-look-add]{background:#881337;color:#fff;border:0;border-radius:4px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look h2{font-size:23px;font-weight:700;margin:0 0 24px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__panel{background:#f4f4f4;border-radius:5px;padding:16px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__item{min-width:0;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:5px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__item h3{text-align:center;font-size:14px;line-height:1.2;font-weight:700;min-height:34px;margin:12px 0 8px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__item>a:not(:first-child){display:block;text-align:center;font-size:14px;text-decoration:underline;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__item select{width:100%;border:1px solid #888;border-radius:4px;background:transparent;padding:7px 24px 7px 5px;margin-top:12px;font-size:13px;text-align:center;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:14px;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-look__footer strong{font-weight:400;}
+product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) [data-look-add]{background:#881337;color:#fff;border:0;border-radius:4px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;}
 
 /* The live product handle includes a localized suffix, so scope by the stable path. */
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker{padding-bottom:16px;margin-bottom:16px;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:12px;padding-top:0;margin-top:32px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__quantity{display:block!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__quantity .quantity,product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__submit{height:47px;min-height:47px;border-radius:4px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__submit{background:#881337!important;color:#fff!important;font-weight:700;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping{display:flex!important;justify-content:space-between;align-items:center;gap:12px;font-size:16px;margin:0 0 30px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping a{text-decoration:underline;white-space:nowrap;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab{margin:0!important;background:#f4f4f4;padding:0 28px!important;border:0!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:20px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker{padding-bottom:16px;margin-bottom:16px;border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:12px;padding-top:0;margin-top:32px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__quantity{display:block!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__quantity .quantity,product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__submit{height:47px;min-height:47px;border-radius:4px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__submit{background:#881337!important;color:#fff!important;font-weight:700;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping{display:flex!important;justify-content:space-between;align-items:center;gap:12px;font-size:16px;margin:0 0 30px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping a{text-decoration:underline;white-space:nowrap;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab{margin:0!important;background:#f4f4f4;padding:0 28px!important;border:0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:20px!important;}
 /* Match the Scrub Tops accordion geometry exactly. */
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab *{font-family:Helvetica,Arial,sans-serif!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab{padding:0 28px!important;border-radius:4px 4px 0 0!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab + .product__block--collapsible_tab{border-radius:0!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:20px!important;border-radius:0 0 4px 4px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-parent,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-item,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab details.accordion-details{display:block;height:auto;min-height:0;margin:0;padding:0;border:0;box-shadow:none;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary{position:relative;display:flex;height:auto;min-height:0;margin:0;padding:16px 0;box-sizing:border-box;align-items:center;border:0;box-shadow:none;line-height:1.4;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#707070;transform:scaleY(.5);transform-origin:bottom;pointer-events:none;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .look-accordion-divider{display:none!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary h2{margin:0;font:400 17px/1.4 Helvetica,Arial,sans-serif;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary .icon-plus-toggle{color:#707070;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary .icon-plus-toggle path{stroke:#707070;stroke-width:.5;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:16px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--collapsible_tab:not(:has(~ .product__block--collapsible_tab)){padding-bottom:16px!important;border-radius:0 0 4px 4px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look h2{font-size:23px;font-weight:700;margin:0 0 24px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__panel{background:#f4f4f4;border-radius:5px;padding:16px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:5px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab *{font-family:Helvetica,Arial,sans-serif!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab{padding:0 28px!important;border-radius:4px 4px 0 0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab + .product__block--collapsible_tab{border-radius:0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:20px!important;border-radius:0 0 4px 4px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-parent,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-item,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab details.accordion-details{display:block;height:auto;min-height:0;margin:0;padding:0;border:0;box-shadow:none;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary{position:relative;display:flex;height:auto;min-height:0;margin:0;padding:16px 0;box-sizing:border-box;align-items:center;border:0;box-shadow:none;line-height:1.4;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#707070;transform:scaleY(.5);transform-origin:bottom;pointer-events:none;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .look-accordion-divider{display:none!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary h2{margin:0;font:400 17px/1.4 Helvetica,Arial,sans-serif;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary .icon-plus-toggle{color:#707070;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab .accordion-details__summary .icon-plus-toggle path{stroke:#707070;stroke-width:.5;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab:last-of-type{padding-bottom:16px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--collapsible_tab:not(:has(~ .product__block--collapsible_tab)){padding-bottom:16px!important;border-radius:0 0 4px 4px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look h2{font-size:23px;font-weight:700;margin:0 0 24px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__panel{background:#f4f4f4;border-radius:5px;padding:16px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:5px;}
 @media (min-width:1024px){
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]){--tops-scale:.7;max-width:none;padding-inline:8px 3.5%;padding-top:0;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"])>.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,26%);gap:45px;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product .product__media-wrapper,product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product .product__info-wrapper{width:100%!important;max-width:none!important;min-width:0;padding:0;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__media-gallery{--media-item-gap:4px!important;position:static;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product--columns .product__media-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product--columns .product__media-item{width:100%!important;max-width:none!important;padding:0;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__media-gallery-viewer,product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__media-container{border-radius:0!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__media-container img{border-radius:0!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]){--tops-scale:.7;max-width:none;padding-inline:8px 3.5%;padding-top:0;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"])>.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,26%);gap:45px;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product .product__media-wrapper,product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product .product__info-wrapper{width:100%!important;max-width:none!important;min-width:0;padding:0;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__media-gallery{--media-item-gap:4px!important;position:static;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product--columns .product__media-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product--columns .product__media-item{width:100%!important;max-width:none!important;padding:0;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__media-gallery-viewer,product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__media-container{border-radius:0!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__media-container img{border-radius:0!important;}
 @media (max-width:767px){
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) :is(.product__media-gallery-viewer-wrap,.product__media-gallery-viewer,.product__media-container,.product__media,.product__media .media,.product__media img){
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) :is(.product__media-gallery-viewer-wrap,.product__media-gallery-viewer,.product__media-container,.product__media,.product__media .media,.product__media img){
     aspect-ratio:0.7236!important;
   }
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__media-container{--aspect-ratio:0.7236!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) :is(.product__media-gallery-viewer,.product__media-container,.product__media,.product__media .media){
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__media-container{--aspect-ratio:0.7236!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) :is(.product__media-gallery-viewer,.product__media-container,.product__media,.product__media .media){
     height:auto!important;
   }
 }
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__title{font-size:21px!important;font-weight:700!important;line-height:1.25;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .f-price,product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .f-price-item{font-size:16px!important;font-weight:400!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label{font-size:16px!important;font-weight:700!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label .name-variant,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label .variant__label-value{font-weight:400!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span{font-size:16px!important;line-height:1.4;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span.font-body-bold{font-weight:700!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span[data-selected-swatch-value]{font-weight:400!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__title{font-size:calc(30px * var(--tops-scale));line-height:1.25;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__tax{display:none!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__buttons{width:100%!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;}
-  product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__buttons .product-form__submit{width:100%!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:12px!important;padding-top:0!important;margin-top:32px!important;width:100%!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity{display:block!important;flex:0 0 32%!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity .quantity,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{height:47px!important;min-height:47px!important;border-radius:4px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{font-size:16px!important;font-weight:700!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--custom_liquid:has(.tops-shipping){position:static!important; margin-top:16px!important;margin-bottom:16px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping{font-size:16px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping span,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping a{font-size:12px!important;line-height:1.4!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-shipping span{font-size:12px!important;line-height:1.4!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__title{font-size:21px!important;font-weight:700!important;line-height:1.25;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .f-price,product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .f-price-item{font-size:16px!important;font-weight:400!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label{font-size:16px!important;font-weight:700!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label .name-variant,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label .variant__label-value{font-weight:400!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span{font-size:16px!important;line-height:1.4;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span.font-body-bold{font-weight:700!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--variant_picker .form__label > div > span[data-selected-swatch-value]{font-weight:400!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__title{font-size:calc(30px * var(--tops-scale));line-height:1.25;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__tax{display:none!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__buttons{width:100%!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;}
+  product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__buttons .product-form__submit{width:100%!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:12px!important;padding-top:0!important;margin-top:32px!important;width:100%!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity{display:block!important;flex:0 0 32%!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity .quantity,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{height:47px!important;min-height:47px!important;border-radius:4px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{font-size:16px!important;font-weight:700!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--custom_liquid:has(.tops-shipping){position:static!important; margin-top:16px!important;margin-bottom:16px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping{font-size:16px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping span,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping a{font-size:12px!important;line-height:1.4!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-shipping span{font-size:12px!important;line-height:1.4!important;}
 product-info[data-url*="scrub-pants"] .tops-shipping{margin-bottom:16px!important;}
 product-info[data-url*="scrub-pants"] .product__block--buy_buttons .product-form__buttons{margin-top:16px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look h2{font-size:23px!important;line-height:1.2!important;font-weight:700!important;margin:0 0 24px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__panel{background:#f4f4f4;border-radius:8px;padding:16px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:8px;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__item h3{font-size:14px!important;line-height:1.2!important;font-weight:700!important;text-align:center;min-height:38px;margin:12px 0 8px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__item>a:not(:first-child){display:block;text-align:center;font-size:14px!important;line-height:1.2;text-decoration:underline;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look{border-top:1px solid #888;margin-top:34px;padding-top:30px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look h2{font-size:23px!important;line-height:1.2!important;font-weight:700!important;margin:0 0 24px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__panel{background:#f4f4f4;border-radius:8px;padding:16px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__item img{display:block;width:100%;aspect-ratio:148/185;object-fit:cover;border-radius:8px;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__item h3{font-size:14px!important;line-height:1.2!important;font-weight:700!important;text-align:center;min-height:38px;margin:12px 0 8px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__item>a:not(:first-child){display:block;text-align:center;font-size:14px!important;line-height:1.2;text-decoration:underline;}
 product-info[data-url*="scrub-pants"] .tops-look__item h3{font-size:12px!important;font-weight:700!important;}
 product-info[data-url*="scrub-pants"] .tops-look__item>a:not(:first-child){font-size:12px!important;font-weight:400!important;}
 product-info[data-url*="scrub-pants"] .tops-look__item h3{font-size:14px!important;}
 product-info[data-url*="scrub-pants"] .tops-look__item>a:not(:first-child){font-size:14px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__item select{width:100%;height:28px;min-height:28px;border:1px solid #888;border-radius:8px;background:#fff;padding:0 2px;margin-top:16px;font-size:12px!important;line-height:28px;text-align:center;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;font-size:14px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__footer strong{font-weight:400;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-look__footer [data-look-add]{background:#881337;color:#fff;border:0;border-radius:8px;padding:14px 24px;font-size:14px!important;font-weight:700!important;flex:1;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__submit{font-weight:400!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__submit,
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__submit span{font-weight:400!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--addons{display:none!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__item select{width:100%;height:28px;min-height:28px;border:1px solid #888;border-radius:8px;background:#fff;padding:0 2px;margin-top:16px;font-size:12px!important;line-height:28px;text-align:center;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;font-size:14px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__footer strong{font-weight:400;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-look__footer [data-look-add]{background:#881337;color:#fff;border:0;border-radius:8px;padding:14px 24px;font-size:14px!important;font-weight:700!important;flex:1;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__submit{font-weight:400!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__submit,
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__submit span{font-weight:400!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--addons{display:none!important;}
 product-info[data-url*="scrub-pants"] .product__block--buy_buttons{margin-bottom:16px!important;}
 product-info[data-url*="scrub-pants"] .product__block--buy_buttons + .product__block{margin-top:16px!important;}
 product-info[data-url*="scrub-pants"] .shopify-payment-button{display:none!important;}
@@ -472,8 +472,8 @@ product-info[data-url*="scrub-pants"] .product__block--buy_buttons .product-form
 product-info[data-url*="scrub-pants"] .product__block--buy_buttons .product-form__submit{
   font-size:14px!important;
 }
-product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__quantity .tops-quantity__trigger,
-product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__submit{
+product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__quantity .tops-quantity__trigger,
+product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__submit{
   font-size:14px!important;
 }
 product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[data-option-index="1"] .name-option{display:flex;align-items:center;font-size:16px!important;font-weight:700!important;line-height:1.2;margin-bottom:16px;}
@@ -491,21 +491,21 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
 product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[data-option-index="1"] .value .swatch-anchor{min-height:54px!important;max-height:54px!important;aspect-ratio:auto!important;padding:0!important;}
 product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[data-option-index="1"] .value li:has(input:checked) .swatch-anchor{border:1px solid #111;background:#000;color:#fff;padding:0;}
 /* Use the same compact quantity dropdown as Scrub Tops on the fanny pack page. */
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__quantity .quantity{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:47px;border:1px solid #2f2f2f;border-radius:4px;background:#fff;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product-form__quantity .quantity .tops-quantity__trigger{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:100%;padding:0;border:0;background:transparent;font:400 16px/1.2 var(--font-body-family);cursor:pointer;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__trigger strong{font-weight:400;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__caret{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #242424;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__menu{position:absolute;z-index:20;left:50%;top:100%;bottom:auto;width:100%!important;left:0!important;right:0!important;transform:none!important;transform:translateX(-50%);display:grid;border:.5px solid #707070;background:#fff;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__menu{top:100%;bottom:auto;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__menu[hidden]{display:none;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__menu button{height:47px;border:0;background:#fff;font:400 16px/1 var(--font-body-family);cursor:pointer;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__quantity .quantity{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:47px;border:1px solid #2f2f2f;border-radius:4px;background:#fff;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product-form__quantity .quantity .tops-quantity__trigger{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:100%;padding:0;border:0;background:transparent;font:400 16px/1.2 var(--font-body-family);cursor:pointer;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__trigger strong{font-weight:400;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__caret{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #242424;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__menu{position:absolute;z-index:20;left:50%;top:100%;bottom:auto;width:100%!important;left:0!important;right:0!important;transform:none!important;transform:translateX(-50%);display:grid;border:.5px solid #707070;background:#fff;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__menu{top:100%;bottom:auto;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__menu[hidden]{display:none;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__menu button{height:47px;border:0;background:#fff;font:400 16px/1 var(--font-body-family);cursor:pointer;}
 /* Keep hidden menus closed when later responsive rules force the menu to grid. */
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .tops-quantity__menu[hidden]{display:none!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{grid-column:2!important;grid-row:1!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity{grid-column:1!important;grid-row:1!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons{margin-top:21px!important;padding-top:0!important;}
-product-info:is([data-url*="fanny"],[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{margin-top:0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .tops-quantity__menu[hidden]{display:none!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;align-items:stretch!important;gap:12px!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__submit{grid-column:2!important;grid-row:1!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__quantity{grid-column:1!important;grid-row:1!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons{margin-top:21px!important;padding-top:0!important;}
+product-info:is(:is([data-url*="fanny"],[data-url*="belt-bag"]),[data-url*="scrub-pants"]) .product__block--buy_buttons .product-form__buttons{margin-top:0!important;}
 }
 
 /* Use the same slim stroked chevron as the reference control. */
@@ -524,7 +524,7 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
 
 /* Match The Look's compact mobile add-to-cart controls. */
 @media(max-width:767px){
-  product-info[data-url*="fanny"] .product__tax,
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__tax,
   body.product-template.fanny-bag .product__tax,
   body.product-template.fanny-pack .product__tax{
     display:none!important;
@@ -535,8 +535,8 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   body.product-template.fanny-bag .tops-shipping * ,
   body.product-template.fanny-pack .tops-shipping,
   body.product-template.fanny-pack .tops-shipping *,
-  product-info[data-url*="fanny"] .tops-shipping,
-  product-info[data-url*="fanny"] .tops-shipping *{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-shipping,
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-shipping *{
     font-size:12px!important;
     line-height:1.4!important;
   }
@@ -550,7 +550,7 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:0 0 auto!important;
     width:auto!important;
     max-width:none!important;
@@ -560,11 +560,11 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     gap:0!important;
     overflow:hidden!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:0 1 auto!important;
     width:calc(100% - 120px)!important;
     max-width:calc(100% - 120px)!important;
@@ -573,12 +573,12 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     display:flex!important;
     align-items:center!important;
     justify-content:space-between!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:0 0 55%!important;
     width:auto!important;
     min-width:0!important;
@@ -708,12 +708,12 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
 }
 @media(max-width:767px){
-  product-info[data-url*="fanny"] .product-form__buttons,
-  product-info[data-url*="fanny"] .product-form__quantity,
-  product-info[data-url*="fanny"] .product-form__quantity .quantity{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product-form__buttons,
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product-form__quantity,
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product-form__quantity .quantity{
     overflow:visible!important;
   }
-  product-info[data-url*="fanny"] .tops-quantity__menu{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-quantity__menu{
      
     top:100%!important;bottom:auto!important;
     z-index:50!important;
@@ -722,7 +722,7 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
 @media(max-width:767px){
   body.product-template.fanny-bag .product-form__quantity .quantity,
   body.product-template.fanny-pack .product-form__quantity .quantity,
-  product-info[data-url*="fanny"] .product-form__quantity .quantity{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product-form__quantity .quantity{
     height:47px!important;
     min-height:47px!important;
     max-height:47px!important;
@@ -733,7 +733,7 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
   body.product-template.fanny-bag .tops-quantity__trigger,
   body.product-template.fanny-pack .tops-quantity__trigger,
-  product-info[data-url*="fanny"] .tops-quantity__trigger{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-quantity__trigger{
     display:flex!important;
     align-items:center!important;
     justify-content:center!important;
@@ -747,7 +747,7 @@ product-info[data-url="/products/scrub-top"] .vivnook-embroidery__entry-price > 
   }
   body.product-template.fanny-bag .tops-quantity__caret,
   body.product-template.fanny-pack .tops-quantity__caret,
-  product-info[data-url*="fanny"] .tops-quantity__caret{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-quantity__caret{
     display:block!important;
     width:0!important;
     height:0!important;
@@ -993,7 +993,7 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__availability{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__availability{
     display:block!important;
     width:100%!important;
     margin:0!important;
@@ -1003,17 +1003,17 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3{
     font-size:16px!important;
     font-weight:700!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item>a:not(:first-child),
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item select{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item>a:not(:first-child),
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item select{
     font-size:13px!important;
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer strong{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer strong{
     font-weight:400!important;
   }
 }
@@ -1044,18 +1044,18 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     grid-template-columns:calc((100% - 6px)/3 + 60px) minmax(0,1fr)!important;
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     display:grid!important;
     grid-template-columns:calc((100% - 6px)/3 + 3px) minmax(0,1fr)!important;
     column-gap:0!important;
     align-items:center!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     grid-column:2!important;
     width:100%!important;
     min-width:0!important;
@@ -1092,10 +1092,10 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     justify-content:flex-end!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:0 0 auto!important;
     margin-left:auto!important;
     background:#881337!important;
@@ -1103,7 +1103,7 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .product__block--addons{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .product__block--addons{
     display:none!important;
   }
 }
@@ -1191,16 +1191,16 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3{
     text-align:center!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item>a:not(:first-child){
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item>a:not(:first-child){
     display:block!important;
     width:100%!important;
     text-align:center!important;
     text-decoration:underline!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item select{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item select{
     display:block!important;
     width:100%!important;
     box-sizing:border-box!important;
@@ -1208,19 +1208,19 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__grid{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__grid{
     gap:10px!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3{
     margin:10px 0!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item>a:not(:first-child){
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item>a:not(:first-child){
     margin:0 0 10px!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item select{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item select{
     margin-top:0!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     margin-top:10px!important;
   }
 }
@@ -1241,11 +1241,11 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width: 767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     display:flex!important;
     width:100%!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     min-width:0!important;
     width:0!important;
     flex:1 1 0!important;
@@ -1285,7 +1285,7 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media (max-width:767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:0 0 auto!important;
     width:max-content!important;
     min-width:0!important;
@@ -1297,12 +1297,12 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer{
     display:flex!important;
     width:100%!important;
     overflow:hidden!important;
   }
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__footer [data-look-add]{
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__footer [data-look-add]{
     flex:1 1 0!important;
     width:auto!important;
     min-width:0!important;
@@ -1503,24 +1503,24 @@ product-info[data-url*="scrub-pants"] .product-form__buttons > .tpo_option-set-w
   }
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-thumbails{display:none!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap{padding-bottom:0!important;margin-bottom:0!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__info-wrapper{margin-top:0!important;padding-top:0!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--title{margin-top:0!important;padding-top:0!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-thumbails{display:none!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap{padding-bottom:0!important;margin-bottom:0!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__info-wrapper{margin-top:0!important;padding-top:0!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--title{margin-top:0!important;padding-top:0!important;}
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls :is(.swiper-button-prev,.swiper-button-next){
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls :is(.swiper-button-prev,.swiper-button-next){
     width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:0!important;
     background:transparent!important;box-shadow:none!important;opacity:1!important;
   }
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls .swiper-button-prev{inset-inline-start:6px!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls .swiper-button-next{inset-inline-end:6px!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls :is(.swiper-button-prev,.swiper-button-next) svg{width:28px!important;height:28px!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls .swiper-button-prev{inset-inline-start:6px!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls .swiper-button-next{inset-inline-end:6px!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__media-gallery-viewer-wrap .slider-controls :is(.swiper-button-prev,.swiper-button-next) svg{width:28px!important;height:28px!important;}
 }
 @media(max-width:767px){
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--price,
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--price .f-price,
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--price .f-price-item{
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--price,
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--price .f-price,
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--price .f-price-item{
     font-size:16px!important;
     font-weight:400!important;
   }
@@ -1649,18 +1649,18 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
   }
 }
 @media(min-width:768px){
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--buy_buttons{margin-bottom:16px!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--custom_liquid:has(.tops-shipping){margin-top:0!important;margin-bottom:30px!important;padding-top:0!important;}
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .tops-shipping{margin-top:0!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--buy_buttons{margin-bottom:16px!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--custom_liquid:has(.tops-shipping){margin-top:0!important;margin-bottom:30px!important;padding-top:0!important;}
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .tops-shipping{margin-top:0!important;}
 }
 @media(min-width:768px){
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--buy_buttons{
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--buy_buttons{
     margin:0!important;padding:0!important;min-height:0!important;height:auto!important;
   }
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--buy_buttons .product-form__buttons{
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--buy_buttons .product-form__buttons{
     margin:0!important;padding:0!important;
   }
-  product-info:is([data-url="/products/fanny-bag"],[data-url="/products/fanny-pack"]) .product__block--custom_liquid:has(.tops-shipping){
+  product-info:is(:is([data-url="/products/fanny-bag"],[data-url*="belt-bag"]),[data-url="/products/fanny-pack"]) .product__block--custom_liquid:has(.tops-shipping){
     margin:16px 0 30px!important;padding:0!important;min-height:0!important;height:auto!important;
   }
 }
@@ -1711,15 +1711,15 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
 
 /* Fanny pack desktop purchase spacing: 16px from the divider and shipping line. */
 @media (min-width:768px){
-  product-info[data-url*="fanny"] .product__block--buy_buttons{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons{
     margin:0!important;
     padding:0!important;
   }
-  product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__buttons{
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__buttons{
     margin-top:16px!important;
     padding-top:0!important;
   }
-  product-info[data-url*="fanny"] .product__block--custom_liquid:has(.tops-shipping){
+  product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--custom_liquid:has(.tops-shipping){
     margin:16px 0 0!important;
     padding:0!important;
   }
@@ -1769,43 +1769,43 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
 /* Desktop fanny purchase spacing. Keep one owner for each vertical gap.
    The body + product-info scope beats the legacy body:has overrides. */
 @media (min-width:768px){
-  body product-info[data-url*="fanny"] .product__block--variant_picker{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--variant_picker{
     margin-bottom:0!important;
   }
-  body product-info[data-url*="fanny"] .product__block--custom_liquid:empty{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--custom_liquid:empty{
     display:none!important;
   }
-  body product-info[data-url*="fanny"] .product__block--buy_buttons{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons{
     margin:0!important;
     padding:16px 0 0!important;
     height:auto!important;
     min-height:0!important;
   }
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .product-form,
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .main-product-form{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form,
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .main-product-form{
     display:block!important;
     margin:0!important;
     padding:0!important;
     min-height:0!important;
   }
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__buttons{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__buttons{
     margin:0!important;
     padding:0!important;
     row-gap:0!important;
   }
   /* The options app injects an unused grid item on this accessory. */
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .tpo_option-set-wrapper{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .tpo_option-set-wrapper{
     display:none!important;
   }
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__quantity,
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__quantity .quantity,
-  body product-info[data-url*="fanny"] .product__block--buy_buttons .product-form__submit{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__quantity,
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__quantity .quantity,
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--buy_buttons .product-form__submit{
     box-sizing:border-box!important;
     margin-block:0!important;
     height:47px!important;
     min-height:47px!important;
   }
-  body product-info[data-url*="fanny"] .product__block--custom_liquid:has(.tops-shipping){
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--custom_liquid:has(.tops-shipping){
     position:static!important;
     inset:auto!important;
     transform:none!important;
@@ -1814,7 +1814,7 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
     height:auto!important;
     min-height:0!important;
   }
-  body product-info[data-url*="fanny"] .tops-shipping{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .tops-shipping{
     margin:0!important;
     padding:0!important;
     transform:none!important;
@@ -1824,11 +1824,11 @@ product-info[data-url*="scrub-pants"] .globo-swatch-product-detail .swatch--gl[d
 /* Position the desktop divider between the rendered swatch and quantity edges.
    Keep the original border's layout space so controls and shipping do not move. */
 @media(min-width:768px){
-  body product-info[data-url*="fanny"] .product__block--variant_picker[data-fanny-divider-ready]{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--variant_picker[data-fanny-divider-ready]{
     position:relative;
     border-bottom-color:transparent!important;
   }
-  body product-info[data-url*="fanny"] .product__block--variant_picker[data-fanny-divider-ready]::after{
+  body product-info:is([data-url*="fanny"],[data-url*="belt-bag"]) .product__block--variant_picker[data-fanny-divider-ready]::after{
     content:"";
     position:absolute;
     pointer-events:none;
@@ -2001,7 +2001,7 @@ product-info .tops-look__item select.is-sold-out,
   body.product-template.fanny-pack .tops-look__footer,
   body.product-template.fanny-bag .tops-look__footer,
   body.product-template.scrub-pants .tops-look__footer,
-  product-info:is([data-url*="scrub-top"], [data-url*="fanny"], [data-url*="scrub-pants"]) .tops-look__footer {
+  product-info:is([data-url*="scrub-top"], :is([data-url*="fanny"],[data-url*="belt-bag"]), [data-url*="scrub-pants"]) .tops-look__footer {
     display: flex !important;
     width: 100% !important;
     justify-content: flex-end !important;
@@ -2012,7 +2012,7 @@ product-info .tops-look__item select.is-sold-out,
   body.product-template.fanny-pack .tops-look__footer [data-look-add],
   body.product-template.fanny-bag .tops-look__footer [data-look-add],
   body.product-template.scrub-pants .tops-look__footer [data-look-add],
-  product-info:is([data-url*="scrub-top"], [data-url*="fanny"], [data-url*="scrub-pants"]) .tops-look__footer [data-look-add] {
+  product-info:is([data-url*="scrub-top"], :is([data-url*="fanny"],[data-url*="belt-bag"]), [data-url*="scrub-pants"]) .tops-look__footer [data-look-add] {
     flex: 0 0 auto !important;
     width: max-content !important;
     min-width: 0 !important;
@@ -2040,7 +2040,7 @@ product-info .tops-look__item select.is-sold-out,
   body.product-template.fanny-pack .tops-look__footer [data-look-add] *,
   body.product-template.fanny-bag .tops-look__footer [data-look-add] *,
   body.product-template.scrub-pants .tops-look__footer [data-look-add] *,
-  product-info:is([data-url*="scrub-top"], [data-url*="fanny"], [data-url*="scrub-pants"]) .tops-look__footer [data-look-add] * {
+  product-info:is([data-url*="scrub-top"], :is([data-url*="fanny"],[data-url*="belt-bag"]), [data-url*="scrub-pants"]) .tops-look__footer [data-look-add] * {
     font-size: 14px !important;
     font-weight: 700 !important;
     line-height: 1.2 !important;
@@ -2077,21 +2077,21 @@ product-info[data-url*="scrub-pants"] .product-form__submit {
 
 /* Mobile width: 401px–767px */
 @media (min-width: 401px) and (max-width: 767px) {
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3 {
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3 {
     font-size: 16px !important;
   }
 }
 
 /* Mobile width: 360px–400px */
 @media (min-width: 360px) and (max-width: 400px) {
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3 {
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3 {
     font-size: 14px !important;
   }
 }
 
 /* Mobile width: below 360px */
 @media (max-width: 359px) {
-  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],[data-url*="fanny"]) .tops-look__item h3 {
+  product-info:is([data-url="/products/scrub-top"],[data-url*="scrub-pants"],:is([data-url*="fanny"],[data-url*="belt-bag"])) .tops-look__item h3 {
     font-size: 12px !important;
   }
 }

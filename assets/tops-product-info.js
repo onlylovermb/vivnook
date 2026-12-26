@@ -1,7 +1,7 @@
 (() => {
   if (window.vivnookTopsInfoReady) return;
   window.vivnookTopsInfoReady = true;
-  const selector = 'product-info[data-url*="scrub-top"], product-info[data-url*="scrub-pants"], product-info[data-url*="fanny"]';
+  const selector = 'product-info[data-url*="scrub-top"], product-info[data-url*="scrub-pants"], product-info[data-url*="fanny"], product-info[data-url*="belt-bag"]';
   // Keep quantity controls clickable even when the product form is rebuilt by
   // Shopify or a third-party swatch app after the initial enhancement pass.
   document.addEventListener('click', event => {
