@@ -173,7 +173,7 @@
       </div>
       <div class="look-bundle__purchase products-bundle__button">
         {% if is_homepage %}
-          <a class="btn btn--primary" href="{{ routes.root_url | append: '/products/vivnook-signature-look%E2%84%A2' | replace: '//products/', '/products/' }}">Show The Look</a>
+          <a class="btn btn--primary" href="{{ routes.root_url | append: '/products/vivnook-signature-look%E2%84%A2' | replace: '//products/', '/products/' }}">Show The Set</a>
         {% else %}
         <div class="product-form__error-message alert alert--error" role="alert" hidden></div>
         <button type="button" class="btn btn--primary" data-bundle-add {% unless has_products and all_available %}disabled{% endunless %}>
