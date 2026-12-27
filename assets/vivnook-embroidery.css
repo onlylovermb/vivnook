@@ -179,8 +179,9 @@
 .vivnook-embroidery-logo-shipping-note { display:flex; align-items:center; gap:.75rem; margin:0; padding:1rem; background:#f5f5f3; color:#555; line-height:1.45; }
 .vivnook-embroidery-configurator__panel { box-sizing:border-box; display:flex; flex-direction:column; width:100%; min-width:0; padding:4rem 4.8rem 0; background:#fff; overflow-x:hidden; overflow-y:auto; }
 .vivnook-embroidery-configurator__intro h2,.vivnook-embroidery-learn__heading h2 { margin:0 0 1.2rem; font-size:clamp(3rem,4vw,5rem); line-height:1.02; letter-spacing:-.04em; }
-.vivnook-embroidery-configurator__intro>p:last-of-type,.vivnook-embroidery-learn__heading>p:last-child { max-width:52rem; color:var(--ve-muted); font-size:1.5rem; line-height:1.6; }
-.vivnook-embroidery-options { display:grid; width:100%; min-width:0; gap:1rem; margin-top:3rem; }
+.vivnook-embroidery-configurator__intro h2 { margin-bottom:1.02em; }
+.vivnook-embroidery-learn__heading>p:last-child { max-width:52rem; color:var(--ve-muted); font-size:1.5rem; line-height:1.6; }
+.vivnook-embroidery-options { display:grid; width:100%; min-width:0; gap:1rem; }
 .vivnook-embroidery-option-wrap { position:relative; min-width:0; }
 .vivnook-embroidery-option { box-sizing:border-box; display:grid; grid-template-columns:4rem minmax(0,1fr) minmax(8.5rem,auto); grid-template-areas:'icon copy price'; align-items:center; gap:0 1.4rem; width:100%; min-width:0; min-height:8.6rem; padding:1.4rem 1.6rem; border:1px solid var(--ve-border); border-radius:.6rem; background:#fff; color:inherit; text-align:left; transition:border-color .2s,background .2s,transform .2s; overflow:hidden; }
 .vivnook-embroidery-option:hover { border-color:#777; transform:translateY(-1px); }
