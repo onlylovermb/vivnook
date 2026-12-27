@@ -117,9 +117,6 @@
 
 /* 保留左右胸位置的水平微调；不要再给 Y 方向使用百分比 transform */
 @media (min-width: 600px) {
-  .vivnook-embroidery-preview-text[data-placement="leftChest"] {
-    transform: translateX(calc(-80% + 52px));
-  }
 
   .vivnook-embroidery-preview-text[data-placement="rightChest"] {
     transform: translateX(calc(-50% - 8px));
@@ -296,10 +293,16 @@
 
 /* Match the centered cover crop of the 750 x 815 garment photos.
    Neckline x = 51.5%, pocket center x = 68.75%, opening y = 30.4%. */
-@media (max-width: 749px) {
-  .vivnook-embroidery-preview-slide:has([data-vivnook-preview-text]) {
-    container-type: size;
+.vivnook-embroidery-preview-slide:has([data-vivnook-preview-text]) {
+  container-type: size;
+}
+@media (min-width: 750px) {
+  .vivnook-embroidery-preview-text[data-placement="leftChest"] {
+    left: calc(50% + max(100cqw, 92.025cqh) * .1875);
+    transform: translateX(-50%);
   }
+}
+@media (max-width: 749px) {
   .vivnook-embroidery-preview-text[data-placement] {
     --garment-width: max(100cqw, 92.025cqh);
     left: calc(50% + var(--garment-width) * .1875);
