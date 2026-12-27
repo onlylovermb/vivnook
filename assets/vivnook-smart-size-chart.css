@@ -11,3 +11,114 @@
 .vivnook-smart-size-chart__toolbar select{border-color:#d0d0d0;border-radius:.5rem}
 .vivnook-smart-size-chart th{background:#f4f4f4}
 .vivnook-smart-size-chart th,.vivnook-smart-size-chart td{border-color:#dedede}
+
+/* Shared size drawer layout. Keep the chart and measures on the same edges. */
+[data-vivnook-smart-size-chart] {
+  --chart-radius: 6px;
+  --chart-line: #dedede;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header {
+  align-items:center;
+  flex-wrap:wrap;
+  margin:30px 0 18px !important;
+  gap:12px !important;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__unit-groups { gap:6px; }
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__units {
+  height:36px !important;
+  padding:2px;
+  border-radius:var(--chart-radius);
+  background:#eee;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__units button {
+  display:grid;
+  place-items:center;
+  border-radius:4px !important;
+  height:32px !important;
+  line-height:1 !important;
+}
+[data-vivnook-smart-size-chart] [data-vivnook-chart-profile] {
+  border-radius:var(--chart-radius);
+  text-transform:none;
+  letter-spacing:normal;
+  margin-bottom:22px;
+  padding:12px;
+}
+[data-vivnook-smart-size-chart] [data-vivnook-chart-profile-summary]:empty::before {
+  content:'Add your measurements';
+  font-size:14px;
+  color:#333;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+[data-vivnook-smart-size-chart] :is([data-vivnook-chart-measurement-label],.vivnook-smart-size-chart__measure h3) {
+  font:500 19px/1.3 var(--font-body-family, sans-serif) !important;
+  letter-spacing:0;
+  color:#171717;
+  margin:0;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__toolbar label { width:auto; margin:0; }
+[data-vivnook-smart-size-chart] select[data-vivnook-chart-region] {
+  box-sizing:border-box;
+  appearance:none;
+  width:108px;
+  height:38px;
+  padding:0 28px 0 10px !important;
+  border:1px solid #ccc;
+  border-radius:var(--chart-radius);
+  font-size:14px;
+  line-height:normal;
+  text-align:center;
+  text-align-last:center;
+  color:#171717;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center / 11px 8px;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap {
+  border:1px solid var(--chart-line);
+  border-radius:var(--chart-radius);
+  overflow:hidden;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap table {
+  width:100%; margin:0; border:0; border-spacing:0; border-collapse:separate; table-layout:fixed; box-shadow:none;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap :is(th,td) {
+  text-align:center !important;
+  vertical-align:middle;
+  box-shadow:none !important;
+  border:0 !important;
+  border-right:1px solid var(--chart-line) !important;
+  border-bottom:1px solid var(--chart-line) !important;
+  padding:0 2px !important;
+  height:40px;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap tr > :last-child { border-right:0 !important; }
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap tbody tr:last-child td { border-bottom:0 !important; }
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__measure { margin-top:24px; }
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__measure h3 { margin-bottom:14px; }
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__measure-card img { border-radius:var(--chart-radius); }
+@media(max-width:749px) {
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__body { padding-inline:16px !important; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header { margin-top:12px !important; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header h2 { font-size:clamp(20px,5.8vw,26px) !important; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__units button {
+    width:34px !important; min-width:34px !important; font-size:11px !important;
+  }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap :is(th,td) {
+    font-size:clamp(11px,3.4vw,14px) !important;
+    height:37px;
+  }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap tr > :first-child { width:16%; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__table-wrap tr > :last-child { width:21%; }
+}
+@media(max-width: 370px) {
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header { gap:6px !important; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header h2 { font-size:19px !important; }
+  [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__units button { width:29px !important; min-width:29px !important; }
+}
