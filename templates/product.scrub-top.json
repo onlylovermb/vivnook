@@ -248,7 +248,7 @@
       "custom_css": [
         "@media (min-width: 750px) {.vivnook-fabric-lab {grid-template-rows: calc(50vw * 5 / 4) !important; height: calc(50vw * 5 / 4) !important; } .vivnook-fabric-lab__left, .vivnook-fabric-lab__image {max-height: calc(50vw * 5 / 4) !important; }}",
         ".vivnook-fabric-lab__image,.vivnook-fabric-lab__image video {aspect-ratio: 4/5 !important; object-fit: cover !important;}",
-        "@media (max-width: 749px) {.vivnook-fabric-lab, .vivnook-fabric-lab__image {height: auto !important; }}"
+        "@media (max-width: 749px) {.vivnook-fabric-lab, .vivnook-fabric-lab__image {height: auto !important; }.vivnook-fabric-lab__feature {order: -1;}}"
       ],
       "name": "EverTrue fabric lab",
       "settings": {
