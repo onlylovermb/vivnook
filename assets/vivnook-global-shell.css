@@ -1013,7 +1013,7 @@ body.product-template.scrub-pants product-info .swatch--gl:has(legend[data-name=
     width: 100%;
     height: auto !important;
     min-height: 0;
-    aspect-ratio: 13 / 20 !important;
+    aspect-ratio: 14 / 20 !important;
     align-self: start;
   }
 
@@ -1023,5 +1023,11 @@ body.product-template.scrub-pants product-info .swatch--gl:has(legend[data-name=
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+}
+
+@media (max-width: 349px) {
+  body:is(.signature-look, .scrub-top, .scrub-pants) #MainContent .vivnook-fabric-lab__feature-copy .vivnook-fabric-lab__item + .vivnook-fabric-lab__item {
+    margin-top: 7px;
   }
 }
