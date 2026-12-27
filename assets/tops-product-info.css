@@ -2095,3 +2095,15 @@ product-info[data-url*="scrub-pants"] .product-form__submit {
     font-size: 12px !important;
   }
 }
+/* Keep the belt bag purchase row stable when option widgets load. */
+@media (max-width: 767px) {
+  product-info[data-url*="belt-bag"] .product__block--buy_buttons .product-form__buttons > .tpo_option-set-wrapper {
+    display: none !important;
+  }
+  product-info[data-url*="belt-bag"] .product__block--buy_buttons .product-form__buttons > .product-form__quantity {
+    grid-area: 1 / 1 !important;
+  }
+  product-info[data-url*="belt-bag"] .product__block--buy_buttons .product-form__buttons > .product-form__submit {
+    grid-area: 1 / 2 !important;
+  }
+}
