@@ -300,6 +300,7 @@
         "feature_DfKfJm",
         "feature_x6j6Vr"
       ],
+      "custom_css": ["@media (max-width: 749px) {.vivnook-fabric-lab__feature {order: -1;}}"],
       "name": "EverTrue fabric lab",
       "settings": {
         "aria_label": "EverTrue fabric laboratory",
