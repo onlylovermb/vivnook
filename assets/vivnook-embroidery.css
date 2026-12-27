@@ -121,32 +121,26 @@
   .vivnook-embroidery-preview-text[data-placement="rightChest"] {
     transform: translateX(calc(-50% - 8px));
   }
-  .vivnook-embroidery-preview-icon {
+}
+
+/* Sleeve hem midpoint on the 750 x 815 photos, relative to the cover crop. */
+.vivnook-embroidery-preview-slide:has([data-vivnook-preview-icon]) {
+  container-type: size;
+}
+.vivnook-embroidery-preview-icon {
+  --garment-width: max(100cqw, 92.025cqh);
+  --hem-gap: clamp(3px, 0.75cqw, 5px);
   position: absolute;
   z-index: 1;
-  left: calc(var(--ve-preview-x) + 73px);
-  top: calc(var(--ve-preview-y) - 50px);
-  width: 48px;
-  height: 48px;
-  transform: translate(-50%, -50%) rotate(-14deg);
+  left: calc(50% + var(--garment-width) * .3725);
+  top: calc(50% - var(--garment-width) * .1155);
+  width: clamp(24px, 7.5cqw, 48px);
+  aspect-ratio: 1;
+  /* Allow for transparent padding in the square icon artwork. */
+  transform: translate(-50%, -50%) rotate(-18deg) translateY(calc(-31% - var(--hem-gap)));
   color: #fff;
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25));
   pointer-events: none;
-}
-}
-@media (max-width: 599px) {
-  .vivnook-embroidery-preview-icon {
-    position: absolute;
-    z-index: 1;
-    left: calc(var(--ve-preview-x) + 33px);
-    top: calc(var(--ve-preview-y) - 35px);
-    width: 30px;
-    height: 30px;
-    transform: translate(-50%, -50%) rotate(-14deg);
-    color: #fff;
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / .25));
-    pointer-events: none;
-  }
 }
 .vivnook-embroidery-preview-icon svg { display:block; width:100%; height:100%; fill:currentColor; }
 .vivnook-embroidery-preview-icon .vivnook-embroidery-icon-artwork,
@@ -210,7 +204,7 @@
 .vivnook-embroidery-icon-editor { display:grid; gap:2.2rem; width:100%; min-width:0; padding-bottom:1rem; }
 .vivnook-embroidery-icon-editor[hidden] { display:none !important; }
 .vivnook-embroidery-icon-editor__heading { display:flex; align-items:flex-start; justify-content:space-between; gap:2rem; }
-.vivnook-embroidery-icon-editor__heading h3 { margin:0; font-size:2.8rem; line-height:1.1; }
+.vivnook-embroidery-icon-editor__heading .vivnook-embroidery__eyebrow { margin:0; }
 .vivnook-embroidery-icon-editor__heading>span { font-size:1.7rem; font-weight:700; }
 .vivnook-embroidery-icon-editor__placement { display:flex; justify-content:space-between; gap:2rem; margin:0; padding-bottom:1.2rem; border-bottom:1px solid var(--ve-border); }
 .vivnook-embroidery-icon-picker { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; width:100%; min-width:0; }
@@ -274,7 +268,7 @@
   .vivnook-embroidery__entry-card{min-height:6rem}.vivnook-embroidery__entry-heading{width:100%}
   .vivnook-embroidery-dialog{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}.vivnook-embroidery-dialog__surface{height:100%;max-height:none}.vivnook-embroidery-configurator{grid-template-columns:minmax(0,1fr);min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.vivnook-embroidery-configurator__preview{width:100%;min-height:34dvh;max-height:38dvh}.vivnook-embroidery-configurator__panel{width:100%;padding:2.6rem max(2rem,env(safe-area-inset-right)) 0 max(2rem,env(safe-area-inset-left));overflow:visible}.vivnook-embroidery-configurator__intro{min-width:0}.vivnook-embroidery-configurator__intro h2,.vivnook-embroidery-learn__heading h2{font-size:3.2rem;overflow-wrap:anywhere}.vivnook-embroidery-option{grid-template-columns:3.6rem minmax(0,1fr) minmax(7.2rem,8.5rem);grid-template-areas:'icon copy price';min-height:7.8rem;padding:1.2rem;gap:0 1rem;align-items:center}.vivnook-embroidery-option__icon{width:3.6rem;height:3.6rem;place-self:center}.vivnook-embroidery-configurator__footer{position:sticky;bottom:0;margin-inline:calc(-1 * max(2rem,env(safe-area-inset-left)));width:auto;padding:1.5rem max(2rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(2rem,env(safe-area-inset-left));background:#fff}.vivnook-embroidery-learn{padding:2.4rem 2rem}.vivnook-embroidery-learn__panel{grid-template-columns:minmax(0,1fr)}.vivnook-embroidery-learn__media{min-height:32dvh}.vivnook-embroidery-learn__content{padding:2.5rem}.vivnook-embroidery-learn__tabs{gap:2rem}
 }
-@media(max-width:749px){.vivnook-embroidery__summary{align-items:start;gap:1.2rem}.vivnook-embroidery__summary--product{grid-template-columns:11rem minmax(0,1fr) auto;align-items:center;gap:1.2rem;min-height:0;padding:10px 1rem 10px 16px}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-preview{height:85px;min-height:85px}.vivnook-embroidery__summary-preview-text{font-size:1.35rem}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-copy span,.vivnook-embroidery__summary--product .vivnook-embroidery__summary-copy small{font-size:1.25rem;line-height:1.35}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-toggle{grid-template-columns:1fr;justify-items:end;gap:.45rem;font-size:1.35rem}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-toggle input{width:2rem;height:2rem}.vivnook-embroidery__summary-note{margin-top:1rem;font-size:1.25rem}.vivnook-embroidery-preview-text{max-width:32%;font-size:clamp(.65rem,2.1vw,1rem)}.vivnook-embroidery-preview-text[data-font=script]{font-size:clamp(.75rem,2.4vw,1.15rem)}.vivnook-embroidery-text__heading h3,.vivnook-embroidery-icon-editor__heading h3{font-size:2.4rem}.vivnook-embroidery-icon-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:749px){.vivnook-embroidery__summary{align-items:start;gap:1.2rem}.vivnook-embroidery__summary--product{grid-template-columns:11rem minmax(0,1fr) auto;align-items:center;gap:1.2rem;min-height:0;padding:10px 1rem 10px 16px}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-preview{height:85px;min-height:85px}.vivnook-embroidery__summary-preview-text{font-size:1.35rem}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-copy span,.vivnook-embroidery__summary--product .vivnook-embroidery__summary-copy small{font-size:1.25rem;line-height:1.35}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-toggle{grid-template-columns:1fr;justify-items:end;gap:.45rem;font-size:1.35rem}.vivnook-embroidery__summary--product .vivnook-embroidery__summary-toggle input{width:2rem;height:2rem}.vivnook-embroidery__summary-note{margin-top:1rem;font-size:1.25rem}.vivnook-embroidery-preview-text{max-width:32%;font-size:clamp(.65rem,2.1vw,1rem)}.vivnook-embroidery-preview-text[data-font=script]{font-size:clamp(.75rem,2.4vw,1.15rem)}.vivnook-embroidery-text__heading h3{font-size:2.4rem}.vivnook-embroidery-icon-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.vivnook-embroidery-option,.vivnook-embroidery-preview-track{transition:none}}
 
 /* Give the garment the space freed by the mobile text editor subtitle. */
