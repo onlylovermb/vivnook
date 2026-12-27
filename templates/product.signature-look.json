@@ -447,50 +447,55 @@
         "heading": "Customer Review"
       }
     },
-    "signature_finale_banner": {
-      "type": "vivnook-finale-banner",
+    "signature_bag_features": {
+      "type": "vivnook-fanny-features",
+      "blocks": {
+        "images": {
+          "type": "image_pair",
+          "settings": {
+            "image": "shopify://shop_images/37a370d3d96358c545471b4ba6fd4347.webp",
+            "image_right": "shopify://shop_images/b5a59d62ae7be014c6c27df094bdfcc7.webp",
+            "heading": "Wipe-Clean Deflector",
+            "text": "<p>Built with a water-resistant nylon shell, this medical fanny pack deflects fluid splashes, chemical agents, and unpredictable clinic spills. The high-performance, non-porous exterior makes it exceptionally easy to clean with a single wipe, keeping you protected under demanding frontline exposure.</p>",
+            "middle_heading_size": 23,
+            "middle_heading_weight": 400,
+            "middle_heading_size_mobile": 22,
+            "middle_heading_weight_mobile": 400,
+            "middle_body_size": 16,
+            "middle_body_weight": 400,
+            "middle_body_size_mobile": 14,
+            "middle_body_weight_mobile": 400,
+            "middle_text_vertical_position": 0,
+            "middle_text_vertical_position_mobile": 0
+          }
+        },
+        "snap": {
+          "type": "snap",
+          "settings": {
+            "image": "shopify://shop_images/6d0e81b7103ea5aa2d2258c779aefb87.webp",
+            "video": "shopify://files/videos/一秒.mp4",
+            "heading": "One-Second Snap Your World",
+            "text": "<p>Engineered for peak efficiency, the 1.5L interior features a 12-slot system for organized, quick-access storage. Paired with a quick-release magnetic buckle for seamless one-second snap-on functionality, the soft, adjustable belt ensures all-day comfort as a waist bag or crossbody.</p>",
+            "middle_heading_size": 30,
+            "middle_heading_weight": 400,
+            "middle_heading_size_mobile": 26,
+            "middle_heading_weight_mobile": 400,
+            "middle_body_size": 16,
+            "middle_body_weight": 400,
+            "middle_body_size_mobile": 14,
+            "middle_body_weight_mobile": 400,
+            "middle_text_vertical_position": 0,
+            "middle_text_vertical_position_mobile": 0
+          }
+        }
+      },
+      "block_order": [
+        "images",
+        "snap"
+      ],
       "settings": {
-        "aria_label": "The Atelier and Finale banner",
-        "left_image": "shopify://shop_images/25a2ae4f3aeacec2f66ab92e67040928.png",
-        "left_heading": "Thoughtful Details, Better Care",
-        "right_image": "shopify://shop_images/aac65d016ca218544d481e800d820749.webp",
-        "right_heading": "Care for the Ones Who Care.",
-        "right_subheading": "Long shifts. Full days. Countless small acts of care.",
-        "right_body": "<p>We create workwear with thoughtful fits and considered details, so you can feel more like yourself in the work you do.</p>",
-        "left_heading_size": 30,
-        "left_heading_weight": 400,
-        "left_heading_size_mobile": 26,
-        "left_heading_weight_mobile": 400,
-        "left_subheading_size": 20,
-        "left_subheading_weight": 400,
-        "left_subheading_size_mobile": 18,
-        "left_subheading_weight_mobile": 400,
-        "left_body_size": 14,
-        "left_body_weight": 400,
-        "left_body_size_mobile": 13,
-        "left_body_weight_mobile": 400,
-        "left_vertical_position": -30,
-        "left_vertical_position_mobile": 0,
-        "right_heading_size": 30,
-        "right_heading_weight": 400,
-        "right_heading_size_mobile": 26,
-        "right_heading_weight_mobile": 400,
-        "right_subheading_size": 20,
-        "right_subheading_weight": 400,
-        "right_subheading_size_mobile": 18,
-        "right_subheading_weight_mobile": 400,
-        "right_body_size": 14,
-        "right_body_weight": 400,
-        "right_body_size_mobile": 13,
-        "right_body_weight_mobile": 400,
-        "right_vertical_position": 60,
-        "right_vertical_position_mobile": 50,
-        "left_detail_1_subtitle": "Made to Fit",
-        "left_detail_1_body": "<p>Complimentary hemming tailored to your height. Custom-altered items are final sale.</p>",
-        "left_detail_2_subtitle": "Delivery, Made Simple",
-        "left_detail_2_body": "<p>Reliable worldwide shipping, with delivery in 6–12 business days where available.</p>",
-        "left_detail_3_subtitle": "A Little More Peace of Mind",
-        "left_detail_3_body": "<p>Enjoy 14-day returns on eligible, unaltered items.</p>"
+        "background": "#ececec",
+        "text_color": "#333333"
       }
     },
     "related_products_EgizAE": {
@@ -529,7 +534,7 @@
     "179731652250ec6a80",
     "signature_fabric_laboratory",
     "signature_customer_review",
-    "signature_finale_banner",
+    "signature_bag_features",
     "related_products_EgizAE"
   ]
 }
