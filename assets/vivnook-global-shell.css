@@ -305,9 +305,9 @@ body.product-template .vivnook-finale-banner__details--separate {
 /* Shared action colors take precedence over legacy component overrides. */
 @layer vivnook-button-colors {
   :is(.btn--primary, .sticky-atc-bar .product-form__submit, [data-look-add], .home-rebuild-hero__copy a, .vivnook-product-video-split__button, .vivnook-scrubs-feature__content > a, .vivnook-faq-contact__intro > a) {
-    --action-background: #a1264e;
+    --action-background: #941239;
     --action-foreground: #fff;
-    --action-border: #a1264e;
+    --action-border: #941239;
     --action-hover-background: #68102e;
     --action-hover-foreground: #fff;
   }
@@ -337,9 +337,9 @@ body.product-template .vivnook-finale-banner__details--separate {
   }
 
   [data-vivnook-product-layout] .product-form__submit {
-    --action-background: #a1264e;
+    --action-background: #941239;
     --action-foreground: #fff;
-    --action-border: #a1264e;
+    --action-border: #941239;
     --action-hover-background: #68102e;
     --action-hover-foreground: #fff;
     --action-hover-border: #68102e;
