@@ -164,6 +164,10 @@
 .vivnook-embroidery-logo-upload__button { display:inline-flex; align-items:center; min-height:2.75rem; padding:.6rem 1rem; border:1px solid #222; background:#fff; font-weight:600; cursor:pointer; }
 .vivnook-embroidery-logo-upload__control:focus-within .vivnook-embroidery-logo-upload__button { outline:2px solid currentColor; outline-offset:2px; }
 .vivnook-embroidery-logo-upload__name { display:block; width:100%; min-width:0; overflow-wrap:anywhere; white-space:normal; }
+@media (max-width: 749px) {
+  .vivnook-embroidery-logo-upload__button { flex: none; white-space: nowrap; }
+  .vivnook-embroidery-logo-upload__name { flex: 1; width: auto; }
+}
 .vivnook-embroidery-logo-upload__error { color:#b8323c; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
 .vivnook-embroidery-logo-upload--invalid { border-color:#b8323c; }
 .vivnook-embroidery-required { color:#c62828; font-weight:700; }
