@@ -57,6 +57,9 @@
 @media (max-width: 749px) {
   .vn-fanny__row--work_system > .vn-fanny__media:first-child {
     margin-right: 0;
+    width: 100%;
+    min-height: 520px;
+    aspect-ratio: 4 / 5;
   }
 
   .vn-fanny__row--image_pair {
