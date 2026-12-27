@@ -145,18 +145,39 @@
 .vivnook-embroidery-preview-icon svg { display:block; width:100%; height:100%; fill:currentColor; }
 .vivnook-embroidery-preview-icon .vivnook-embroidery-icon-artwork,
 .vivnook-embroidery-preview-icon img { display:block; width:100%; height:100%; object-fit:contain; }
-.vivnook-embroidery-preview-logo { position:absolute; z-index:2; left:var(--ve-preview-x); top:calc(var(--ve-preview-y) - 85px); width:clamp(2.4rem,6vw,4.8rem); aspect-ratio:1; transform:translate(-50%,-50%) rotate(30deg); display:grid; place-items:center; pointer-events:none; }
-.vivnook-embroidery-preview-logo { }
-@media(min-width:600px){.vivnook-embroidery-preview-logo { left:calc(var(--ve-preview-x) - 30px)!important; transform:translate(80%,-50%) rotate(0deg)!important; }}
-@media (max-width: 599px) {.vivnook-embroidery-preview-logo { left: calc(var(--ve-preview-x) + 15px) !important; top: calc(var(--ve-preview-y) - 55px) !important; transform: translate(-50%, -50%) rotate(0deg) !important; }}
-.vivnook-embroidery-preview-logo img { display:block; width:100%; height:100%; object-fit:contain; }
+/* Anchor the artwork's lower edge to the pocket in the centered garment crop. */
+.vivnook-embroidery-preview-logo {
+  --garment-width: max(100cqw, 92.025cqh);
+  --pocket-gap: clamp(2px, .55cqw, 3.5px);
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + var(--garment-width) * .1875);
+  top: calc(50% - var(--garment-width) * .213 - var(--pocket-gap));
+  width: clamp(2.4rem, 6vw, 4.8rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+.vivnook-embroidery-configurator:has([data-vivnook-logo-placement] input[value="rightChest"]:checked) .vivnook-embroidery-preview-logo {
+  left: calc(50% - var(--garment-width) * .1575);
+}
+.vivnook-embroidery-preview-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+@media (max-width: 749px) {
+  .vivnook-embroidery-configurator:has([data-vivnook-logo-editor]:not([hidden])) > .vivnook-embroidery-configurator__preview {
+    min-height: calc(34dvh + 2.6rem);
+    max-height: calc(38dvh + 2.6rem);
+  }
+}
 .vivnook-embroidery-preview-logo--bw img { filter:grayscale(1); }
 .vivnook-embroidery-logo-editor { display:grid; gap:1.25rem; }
 .vivnook-embroidery-logo-editor[hidden] { display:none; }
 .vivnook-embroidery-editor__heading { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
-.vivnook-embroidery-editor__heading h3 { margin:.25rem 0 0; font-size:clamp(1.8rem,3vw,3rem); font-weight:400; }
-.vivnook-embroidery-logo-title-row { display:flex; align-items:baseline; gap:1rem 1.4rem; flex-wrap:wrap; }
-.vivnook-embroidery-logo-title-row>span { color:var(--ve-muted); font-size:1.2rem; font-weight:400; white-space:nowrap; }
 .vivnook-embroidery-field { display:grid; gap:.5rem; font-weight:600; }
 .vivnook-embroidery-field input[type="text"] { width:100%; border:1px solid #aaa; padding:.9rem; background:#fff; }
 .vivnook-embroidery-logo-upload { border:1px solid #aaa; padding:.9rem; background:#fff; }
