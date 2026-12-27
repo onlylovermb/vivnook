@@ -85,11 +85,19 @@
 @media (max-width: 749px) {
   #MainContent .vivnook-product-video-split--work-system {
     height: auto !important;
+    min-height: 0;
   }
 
   .vivnook-product-video-split--work-system .vivnook-product-video-split__media {
-    height: 100vh;
-    height: 100svh;
+    width: 100%;
+    height: auto;
+    min-height: 520px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .vivnook-product-video-split--work-system .vivnook-product-video-split__media video {
+    position: absolute;
+    inset: 0;
   }
 
   .vivnook-product-video-split--work-system :is(.vivnook-product-video-split__product, .vivnook-product-video-split__product-inner) {
