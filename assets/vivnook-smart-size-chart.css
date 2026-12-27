@@ -122,3 +122,66 @@
   [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__header h2 { font-size:19px !important; }
   [data-vivnook-smart-size-chart] .vivnook-smart-size-chart__units button { width:29px !important; min-width:29px !important; }
 }
+
+[data-vivnook-smart-size-chart] [data-vivnook-chart-profile-summary]:empty::before {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-vivnook-smart-size-chart] .vivnook-smart-size-chart__toolbar {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+[data-vivnook-smart-size-chart] :is(.size-region-toggle,.size-region-choices button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--chart-radius);
+  background: #fff;
+  color: #222;
+  font: 500 14px/1.2 var(--font-body-family, sans-serif);
+  letter-spacing: 0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+[data-vivnook-smart-size-chart] .size-region-toggle { width: 108px; gap: 14px; }
+.size-region-toggle::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.size-region-toggle[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+[data-vivnook-smart-size-chart] .size-region-choices:not([hidden]) {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 4px;
+}
+[data-vivnook-smart-size-chart] .size-region-choices[hidden] { display:none; }
+[data-vivnook-smart-size-chart] :is(.size-region-toggle[aria-expanded=true],.size-region-choices button[aria-pressed=true]) {
+  color: #941239;
+  border-color: #941239;
+  background: #fcf5f7;
+}
+.size-region-choices button[aria-pressed=true]::before {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+[data-vivnook-smart-size-chart] :is(.size-region-toggle,.size-region-choices button):focus-visible {
+  outline: 2px solid #941239;
+  outline-offset: 1px;
+}
+@media(max-width:390px) {
+  [data-vivnook-smart-size-chart] .size-region-choices button { font-size:12px; gap:3px; }
+}

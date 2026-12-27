@@ -98,11 +98,76 @@
     };
   };
 
+  // Keep the select as the source of values and change events.
+  function setupRegionPicker(root) {
+    const select = root.querySelector('[data-vivnook-chart-region]');
+    const toolbar = select.closest('.vivnook-smart-size-chart__toolbar');
+    if (!toolbar || toolbar.querySelector('.size-region-toggle')) return;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'size-region-toggle';
+    const group = document.createElement('div');
+    group.className = 'size-region-choices';
+    group.id = root.id + '-regions';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Regional size');
+    toggle.setAttribute('aria-controls', group.id);
+    const setOpen = open => {
+      group.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    const choices = Array.from(select.options, option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = option.text;
+      button.addEventListener('click', () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        setOpen(false);
+        toggle.focus({preventScroll:true});
+      });
+      group.append(button);
+      return button;
+    });
+    const sync = () => {
+      toggle.textContent = select.selectedOptions[0].text;
+      toggle.setAttribute('aria-label', 'Regional size: ' + toggle.textContent);
+      choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === select.selectedIndex)));
+    };
+    select.addEventListener('change', sync);
+    toggle.addEventListener('click', () => setOpen(group.hidden));
+    toolbar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !group.hidden) {
+        event.stopPropagation();
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      } else if (['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        const step = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
+        const index = choices.indexOf(event.target);
+        setOpen(true);
+        choices[index < 0 ? select.selectedIndex : (index + step + choices.length) % choices.length].focus();
+      }
+    });
+    root.addEventListener('pointerdown', event => {
+      if (!toolbar.contains(event.target)) setOpen(false);
+    });
+    toolbar.addEventListener('focusout', event => {
+      if (event.relatedTarget && !toolbar.contains(event.relatedTarget)) setOpen(false);
+    });
+    sync();
+    setOpen(false);
+    toolbar.append(toggle, group);
+    select.closest('label').style.display = 'none';
+  }
+
   class ChartController {
     constructor(root) {
       this.root = root;
       this.kind = root.dataset.defaultKind === 'pant' ? 'pant' : 'top';
-      this.region = 'us';
+      this.region = root.querySelector('[data-vivnook-chart-region]').value;
+      setupRegionPicker(root);
       this.unit = window.VivnookFitProfile?.load().preferences.length_unit || 'in';
       this.weightUnit = window.VivnookFitProfile?.load().preferences.weight_unit || 'lb';
       root.querySelector('[data-vivnook-chart-region]').addEventListener('change', (event) => { this.region = event.target.value; this.renderTable(); });
