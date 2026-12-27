@@ -293,3 +293,32 @@
     padding-top: 1.4rem;
   }
 }
+
+/* Match the centered cover crop of the 750 x 815 garment photos.
+   Neckline x = 51.5%, pocket center x = 68.75%, opening y = 30.4%. */
+@media (max-width: 749px) {
+  .vivnook-embroidery-preview-slide:has([data-vivnook-preview-text]) {
+    container-type: size;
+  }
+  .vivnook-embroidery-preview-text[data-placement] {
+    --garment-width: max(100cqw, 92.025cqh);
+    left: calc(50% + var(--garment-width) * .1875);
+    top: calc(50% - var(--garment-width) * .213);
+    height: auto;
+    transform: translate(-50%, calc(-100% - .45em));
+  }
+  .vivnook-embroidery-preview-text[data-placement="rightChest"] {
+    left: calc(50% - var(--garment-width) * .1575);
+  }
+  .vivnook-embroidery-preview-text[data-placement] [data-vivnook-preview-line] {
+    position: static;
+    transform: none;
+    margin-inline: auto;
+  }
+  .vivnook-embroidery-preview-text[data-placement] [data-vivnook-preview-line][hidden] {
+    display: none;
+  }
+  .vivnook-embroidery-preview-text[data-placement] span:not([hidden]) + span:not([hidden]) {
+    margin-top: .35em;
+  }
+}
