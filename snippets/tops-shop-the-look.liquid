@@ -36,7 +36,7 @@
           <a href="{{ item.url }}" data-look-details>
             {{- selected_img | image_url: width: 500 | image_tag: loading: 'lazy', widths: '180, 300, 500', sizes: '160px' -}}
           </a>
-          <h3>{{ display_title | escape }}</h3>
+          <h3>{% if is_fanny %}Nurse<br>Fanny Pack{% else %}{{ display_title | escape }}{% endif %}</h3>
           <div class="tops-look__select-wrap" data-look-select-wrap>
             <select aria-label="{{ item.title | escape }} variant" data-look-select data-product-url="{{ item.url }}">
               <button type="button"><selectedcontent></selectedcontent></button>
