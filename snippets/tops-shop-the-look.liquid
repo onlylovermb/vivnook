@@ -2,11 +2,13 @@
   <h2>Shop the Look</h2>
   <div class="tops-look__panel">
     <div class="tops-look__grid">
-      {% assign handles = 'scrub-top,belt-bag™,scrub-pants™' | split: ',' %}
+      {% assign handles = 'scrub-top,fanny-pack,scrub-pants™' | split: ',' %}
       {% assign total = 0 %}
       {% for handle in handles %}
         {% assign item = all_products[handle] %}
-        {% if item == blank and handle == 'fanny-bag' %}{% assign item = all_products['fanny-pack'] %}{% endif %}
+        {% if handle == 'fanny-pack' and item.id != 8345662783603 %}
+          {% assign item = collections.all.products | where: 'id', 8345662783603 | first %}
+        {% endif %}
         {% if item == blank %}{% continue %}{% endif %}
         {% assign selected = item.selected_or_first_available_variant %}
         {% assign display_title = item.title %}
