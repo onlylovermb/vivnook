@@ -99,7 +99,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Get 10% Off The Look",
+            "heading": "Get 10% Off Scrub Set",
             "text_size": "h1",
             "heading_tag": "h3"
           }
@@ -107,7 +107,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Exclusive 10% off your Vivnook Signature Look™ bundle. Sign up to get your code.</p>",
+            "text": "<p>Exclusive 10% off your Scrub Set + Fanny Pack. Sign up to get your code.</p>",
             "text_size": "text-sm"
           }
         },
