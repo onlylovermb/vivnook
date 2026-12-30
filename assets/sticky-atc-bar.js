@@ -68,22 +68,18 @@ if (!customElements.get('sticky-atc-bar')) {
         this.syncVariantFromMainForm();
         this.productForm?.addEventListener('submit', () => this.syncVariantFromMainForm(), true);
         this.submitButton?.addEventListener('click', () => this.syncVariantFromMainForm(), true);
-        const stickyQty = this.querySelector('input[name="quantity"]');
-        const mainQty = this.productFormActions?.querySelector('input[name="quantity"]');
-        if (stickyQty && mainQty) {
-          stickyQty.addEventListener('change', () => {
-            if (mainQty.value !== stickyQty.value) {
-              mainQty.value = stickyQty.value;
-              mainQty.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-          });
-          mainQty.addEventListener('change', () => {
-            if (stickyQty.value !== mainQty.value) {
-              stickyQty.value = mainQty.value;
-              stickyQty.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-          });
-        }
+        this.quantityListeners = new AbortController();
+        const syncQuantity = (event) => {
+          const source = event.target;
+          if (!source.matches('quantity-input > input[name="quantity"]')) return;
+          const target = event.currentTarget === this ? this.productFormActions?.querySelector('input[name="quantity"]') : this.quantityInput;
+          if (!target || target.value === source.value) return;
+          target.value = source.value;
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+        const options = { signal: this.quantityListeners.signal };
+        this.addEventListener('change', syncQuantity, options);
+        this.productFormActions?.addEventListener('change', syncQuantity, options);
         if (this.container.classList.contains('sticky-atc-bar--signature-look')) {
           this.onSignatureLookSelection = (event) => {
             const selection = event.detail || {};
@@ -254,6 +250,7 @@ if (!customElements.get('sticky-atc-bar')) {
       }
 
       disconnectedCallback() {
+        this.quantityListeners?.abort();
         this.mobileControlsObserver?.disconnect();
         window.removeEventListener('resize', this.mobileControlsResize);
       }
@@ -267,14 +264,22 @@ if (!customElements.get('sticky-atc-bar')) {
 
       updateQuantityInput() {
         this.currentVariant = this.variantData.find((variant) => variant.id === Number(this.selectedVariantId));
-        fetch(`${this.getAttribute('data-url')}?variant=${this.currentVariant.id}&section_id=${this.sectionId}`)
+        if (!this.currentVariant || !this.quantityInput) return;
+        const variantId = this.currentVariant.id;
+        fetch(`${this.getAttribute('data-url')}?variant=${variantId}&section_id=${this.sectionId}`)
           .then((response) => response.text())
           .then((responseText) => {
             const parsedHTML = new DOMParser().parseFromString(responseText, 'text/html');
-            const quantity = document.querySelector(`#QuantitySticky-${this.sectionId}`);
+            if (variantId !== Number(this.selectedVariantId) || !this.isConnected) return;
+            const quantity = this.querySelector(`#QuantitySticky-${this.sectionId}`);
             const newQuantity = parsedHTML.querySelector(`#QuantitySticky-${this.sectionId}`);
-            if (newQuantity) {
+            if (quantity && newQuantity) {
               quantity.innerHTML = newQuantity.innerHTML;
+              const mainQty = this.productFormActions?.querySelector('input[name="quantity"]');
+              if (mainQty?.value && this.quantityInput) {
+                this.quantityInput.value = mainQty.value;
+                this.quantity.validateQtyRules();
+              }
             }
           })
           .catch((error) => {

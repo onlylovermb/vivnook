@@ -856,24 +856,30 @@ product-info :is(.tops-find-size, .look-find-size) > span[aria-hidden="true"] {
   }
 }
 
-/* The mobile sticky bar gives the input its own grid column. */
 @layer vivnook-button-colors {
-  @media (max-width: 767px) {
-    .sticky-atc-bar .sticky-atc-bar__inner .quantity:has(> .quantity__input) {
-      display: grid !important;
-      grid-template-columns: min(32px, 28%) minmax(0, 1fr) min(32px, 28%) !important;
-    }
+  .quantity:has(> .quantity__input[name="quantity"]) {
+    display: grid !important;
+    grid-template-columns: min(32px, 28%) minmax(0, 1fr) min(32px, 28%) !important;
+    align-items: center;
 
-    .sticky-atc-bar .sticky-atc-bar__inner .quantity > .quantity__button {
+    & > .quantity__button {
       position: static !important;
       width: 100% !important;
     }
 
-    .sticky-atc-bar .sticky-atc-bar__inner .quantity > .quantity__input {
+    & > .quantity__input {
       grid-column: 2;
       min-width: 0 !important;
       width: 100% !important;
-      padding-inline: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      line-height: normal !important;
+      text-align: center !important;
+      color: #111 !important;
+      -webkit-text-fill-color: currentColor !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
     }
   }
 }
@@ -900,7 +906,7 @@ product-info :is(.tops-find-size, .look-find-size) > span[aria-hidden="true"] {
 
   :is(.product-form__quantity, .sticky-atc-bar, .cart-drawer, .cart)
     .quantity:has(> .quantity__input):not(.cart-quantity-gift-wrap) > :is(.quantity__button, .quantity__input):focus-visible {
-    outline: 2px solid currentColor !important;
+    outline: 2px solid rgb(var(--color-keyboard-focus)) !important;
     outline-offset: -4px;
   }
 

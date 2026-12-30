@@ -1290,8 +1290,26 @@ h6,
   outline-offset: 0.3rem;
 }
 
-[data-pointer-focus-transfer]:focus {
-  outline: none;
+@layer vivnook-pointer-focus {
+  :root[data-pointer-focus] :is(
+    :focus,
+    .focus-inset:focus img,
+    input:focus-visible + :is(label, span),
+    .vivnook-fit-profile__input:focus-within,
+    .vivnook-embroidery-logo-upload__control:focus-within .vivnook-embroidery-logo-upload__button,
+    .look-card:has(.look-card__details:focus-visible)
+  ) {
+    outline: none !important;
+  }
+
+  :root[data-pointer-focus] :is(
+    .form-control:focus,
+    input:is([type=checkbox], [type=radio]):focus,
+    .product-form__input--button input:focus-visible + label,
+    .shopify-payment-button__button [role=button]:focus
+  ) {
+    box-shadow: none !important;
+  }
 }
 
 /*

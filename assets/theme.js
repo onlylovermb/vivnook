@@ -31,37 +31,17 @@ console.log(
     document.readyState != 'loading' ? callback() : document.addEventListener('DOMContentLoaded', callback);
   };
 
-  let lastFocusInput;
-  let pointerFocusTarget;
-
-  function clearPointerFocus() {
-    pointerFocusTarget?.removeAttribute('data-pointer-focus-transfer');
-    pointerFocusTarget = null;
-  }
-
   document.addEventListener('pointerdown', () => {
-    lastFocusInput = 'pointer';
+    document.documentElement.toggleAttribute('data-pointer-focus', true);
   }, true);
 
   document.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.metaKey || event.altKey || event.ctrlKey) return;
     if (!/^(Tab|Enter| |Escape|Arrow(Up|Down|Left|Right)|Home|End|PageUp|PageDown)$/.test(event.key)) return;
-    lastFocusInput = 'keyboard';
-    clearPointerFocus();
+    if (event.key !== 'Tab' && event.key !== 'Escape' &&
+        (event.target.isContentEditable || event.target.matches?.('input:not([type=radio],[type=checkbox]), textarea'))) return;
+    document.documentElement.removeAttribute('data-pointer-focus');
   }, true);
-
-  document.addEventListener('focusout', (event) => {
-    if (event.target === pointerFocusTarget) clearPointerFocus();
-  }, true);
-
-  function transferFocus(element) {
-    if (lastFocusInput === 'pointer' && element.matches('button, a[href], summary')) {
-      clearPointerFocus();
-      pointerFocusTarget = element;
-      element.setAttribute('data-pointer-focus-transfer', '');
-    }
-    element.focus();
-    if (pointerFocusTarget === element && document.activeElement !== element) clearPointerFocus();
-  }
 
   FoxTheme.a11y = {
     trapFocusHandlers: {},
@@ -107,7 +87,7 @@ console.log(
       document.addEventListener('focusout', FoxTheme.a11y.trapFocusHandlers.focusout);
       document.addEventListener('focusin', FoxTheme.a11y.trapFocusHandlers.focusin);
 
-      transferFocus(elementToFocus);
+      elementToFocus.focus();
 
       if (
         elementToFocus.tagName === 'INPUT' &&
@@ -122,7 +102,7 @@ console.log(
       document.removeEventListener('focusout', FoxTheme.a11y.trapFocusHandlers.focusout);
       document.removeEventListener('keydown', FoxTheme.a11y.trapFocusHandlers.keydown);
 
-      if (elementToFocus) transferFocus(elementToFocus);
+      if (elementToFocus) elementToFocus.focus();
     },
   };
 
@@ -1257,17 +1237,33 @@ class QuantityInput extends HTMLElement {
     this.buttons = Array.from(this.querySelectorAll('button'));
     this.changeEvent = new Event('change', { bubbles: true });
 
-    this.input.addEventListener('change', this.onInputChange.bind(this));
-
-    // Prevent mobile auto-scroll jump when interacting with quantity
-    this.input.addEventListener('focus', (e) => { 
-      if (window.matchMedia('(max-width: 767px)').matches) return;
-      setTimeout(() => this.input.select());
-    });
-
-    this.buttons.forEach((button) => button.addEventListener('click', this.onButtonClick.bind(this)), {
-      signal: this.abortController.signal,
-    });
+    const input = this.input;
+    const options = { signal: this.abortController.signal };
+    const isProductQuantity = input.name === 'quantity';
+    if (isProductQuantity && !input.value) input.value = input.min || '1';
+    input.addEventListener('change', this.onInputChange.bind(this), options);
+    input.addEventListener('focus', () => {
+      if (!isProductQuantity && FoxTheme.config.mqlMobile) return;
+      const value = input.value;
+      requestAnimationFrame(() => {
+        if (document.activeElement === input && input.value === value) input.select();
+      });
+    }, options);
+    if (isProductQuantity) {
+      input.addEventListener('input', () => this.validateQtyRules(), options);
+      this.quantityButtonsObserver = new MutationObserver(() => {
+        if (!input.disabled) this.validateQtyRules();
+      });
+      this.buttons.forEach((button) => {
+        this.quantityButtonsObserver.observe(button, { attributeFilter: ['disabled'] });
+      });
+      this.addEventListener('mousedown', (event) => {
+        if (event.button === 0 && document.activeElement === input && event.target.closest('.quantity__button')) {
+          event.preventDefault();
+        }
+      }, options);
+    }
+    this.buttons.forEach((button) => button.addEventListener('click', this.onButtonClick.bind(this), options));
 
     this.validateQtyRules();
 
@@ -1289,6 +1285,7 @@ class QuantityInput extends HTMLElement {
 
   disconnectedCallback() {
     this.abortController.abort();
+    this.quantityButtonsObserver?.disconnect();
 
     if (this.quantityUpdateUnsubscriber) {
       this.quantityUpdateUnsubscriber();
@@ -1322,6 +1319,11 @@ class QuantityInput extends HTMLElement {
   }
 
   onInputChange() {
+    if (this.input.name === 'quantity') {
+      if (!this.input.value || this.input.validity.rangeUnderflow) this.input.value = this.input.min || '1';
+      this.validateQtyRules();
+      return;
+    }
     if (this.input.value === '') {
       this.input.value = parseInt(this.input.min);
     }
