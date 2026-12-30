@@ -148,10 +148,15 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 .cart-drawer .cart-item--standalone-look-product .signature-look-cart-item__remove svg{width:32px;height:26px}
 
 /* Fanny packs share the variant/details row used by scrubs. */
-.cart-drawer .cart-item[data-handle*="fanny"] .cart-item__details > .grid{gap:0;justify-content:center}
-.cart-drawer .cart-item[data-handle*="fanny"] .vivnook-cart-item-footer{flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px;margin-top:13px;padding-top:0}
-.cart-drawer .cart-item[data-handle*="fanny"] .vivnook-cart-view-details{text-align:left}
-.cart-drawer .cart-item[data-handle*="fanny"] .cart-item__details > .cart-item__discounts{margin-block-start:8px}
+.cart-drawer .cart-item--standalone-look-product[data-vivnook-garment-kind="bag"] .cart-item__product{align-items:center;gap:16px}
+.cart-drawer .cart-item--standalone-look-product[data-vivnook-garment-kind="bag"] .cart-item__details{min-width:0;flex:1;gap:0!important}
+.cart-drawer .cart-item--standalone-look-product[data-vivnook-garment-kind="bag"] .cart-item__title{line-height:1.4;padding-inline-end:24px;overflow-wrap:anywhere}
+.cart-drawer .cart-item--standalone-look-product[data-vivnook-garment-kind="bag"] .cart-item__options{font-size:16px;line-height:1.4}
+.cart-drawer .cart-item--standalone-look-product[data-vivnook-garment-kind="bag"] .cart-item__details > .grid > .cart-item__options:empty{display:none}
+.cart-drawer .cart-item:is([data-vivnook-garment-kind="bag"],[data-handle*="fanny"]) .cart-item__details > .grid{gap:0;justify-content:center}
+.cart-drawer .cart-item:is([data-vivnook-garment-kind="bag"],[data-handle*="fanny"]) .vivnook-cart-item-footer{flex-direction:row;align-items:baseline;justify-content:space-between;gap:8px;margin-top:13px;padding-top:0}
+.cart-drawer .cart-item:is([data-vivnook-garment-kind="bag"],[data-handle*="fanny"]) .vivnook-cart-view-details{text-align:left}
+.cart-drawer .cart-item:is([data-vivnook-garment-kind="bag"],[data-handle*="fanny"]) .cart-item__details > .cart-item__discounts{margin-block-start:8px}
 
 /* Shared cart typography, including individual products and look members. */
 :is(.cart-drawer,.cart) .cart-item .cart-item__title,
@@ -196,11 +201,11 @@ html.vivnook-length-info-seen .vivnook-cart-length-option .vivnook-cart-info{col
 .cart-drawer .signature-look-cart-group .cart-item--signature-look-member .cart-item__product {
   height: auto;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) .cart-item__details {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"],[data-vivnook-garment-kind="bag"])) .cart-item__details {
   align-self: center;
   padding-block: 4px;
 }
-.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"])) .cart-item__details > .grid {
+.cart-drawer :is(.signature-look-cart-group .cart-item--signature-look-member, .cart-item--standalone-look-product:is([data-vivnook-garment-kind="top"],[data-vivnook-garment-kind="pant"],[data-vivnook-garment-kind="bag"])) .cart-item__details > .grid {
   height: auto;
   row-gap: 6px;
 }

@@ -26,7 +26,7 @@
     invalidInstances.forEach((instance) => {
       const recovery = document.createElement('li');
       recovery.className = 'signature-look-cart-recovery';
-      recovery.innerHTML = `<p>This older The Look configuration can’t be verified.</p><button type="button" data-signature-look-recover="${instance}">Remove and add again</button>`;
+      recovery.innerHTML = `<p>We can’t verify this older Scrub Set. Please remove it and add it again.</p><button type="button" data-signature-look-recover="${instance}">Remove and add again</button>`;
       list.prepend(recovery);
     });
   };
@@ -53,19 +53,19 @@
     group.innerHTML = `
       <div class="signature-look-cart-group__header">
         <div>
-        <h3 class="signature-look-cart-group__title">The Look</h3>
+        <h3 class="signature-look-cart-group__title">Scrub Set</h3>
         </div>
-        <button type="button" class="signature-look-cart-group__remove" data-signature-look-remove aria-label="Remove Vivnook Signature Look">
+        <button type="button" class="signature-look-cart-group__remove" data-signature-look-remove aria-label="Remove Scrub Set">
           <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 16h32M18 16v-6h12v6M13 16v22a5 5 0 0 0 5 5h12a5 5 0 0 0 5-5V16M20 24v12M28 24v12"></path>
           </svg>
         </button>
       </div>
-      <ul class="signature-look-cart-group__members" aria-label="Items included in The Look"></ul>
+      <ul class="signature-look-cart-group__members" aria-label="Items included in the Scrub Set"></ul>
       <div class="signature-look-cart-group__actions">
         <div class="quantity signature-look-cart-group__quantity">
           <button type="button" class="quantity__button" name="minus" aria-label="Decrease quantity"></button>
-          <input type="number" class="quantity__input" data-signature-look-quantity min="1" step="1" required inputmode="numeric" aria-label="The Look quantity" value="${quantity}">
+          <input type="number" class="quantity__input" data-signature-look-quantity min="1" step="1" required inputmode="numeric" aria-label="Scrub Set quantity" value="${quantity}">
           <button type="button" class="quantity__button" name="plus" aria-label="Increase quantity"></button>
         </div>
         <span class="signature-look-cart-group__price">${formatMoney(total)}</span>
@@ -159,11 +159,11 @@
         body: JSON.stringify({ updates }),
       });
       const cart = await response.json();
-      if (!response.ok || cart.errors) throw new Error(cart.description || 'Unable to remove the earlier THE LOOK configuration.');
+      if (!response.ok || cart.errors) throw new Error(cart.description || 'Unable to remove the previous Scrub Set.');
       FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
     } catch (error) {
       button.disabled = false;
-      window.alert(error.message || 'Unable to remove the earlier THE LOOK configuration.');
+      window.alert(error.message || 'Unable to remove the previous Scrub Set.');
     } finally {
       updating = false;
     }
@@ -197,12 +197,12 @@
         body: JSON.stringify({ updates, sections: [...new Set(sections)], sections_url: window.location.pathname }),
       });
       const cart = await response.json();
-      if (!response.ok || cart.errors) throw new Error(cart.description || cart.message || 'Unable to update THE LOOK.');
+      if (!response.ok || cart.errors) throw new Error(cart.description || cart.message || 'Unable to update the Scrub Set.');
       const drawer = removeButton && group.closest('cart-drawer');
       if (drawer) await drawer.refresh({ cart, sections: cart.sections });
       else FoxTheme.pubsub.publish(FoxTheme.pubsub.PUB_SUB_EVENTS.cartUpdate, { cart });
     } catch (error) {
-      window.alert(error.message || 'Unable to update THE LOOK. Please try again.');
+      window.alert(error.message || 'Unable to update the Scrub Set. Please try again.');
       const input = group.querySelector('[data-signature-look-quantity]');
       if (input) input.value = input.defaultValue;
     } finally {

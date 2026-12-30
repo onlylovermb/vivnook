@@ -190,10 +190,12 @@
                       assign vivnook_garment_kind = 'top'
                     elsif item.product.template_suffix == 'scrub-pants'
                       assign vivnook_garment_kind = 'pant'
+                    elsif item.product.template_suffix == 'fanny-pack' or item.product.template_suffix == 'belt-bag' or item.product.handle == 'fanny-pack'
+                      assign vivnook_garment_kind = 'bag'
                     endif
                     assign is_standalone_look_product = false
                     unless signature_bundle == 'signature-look' and signature_bundle_instance != blank
-                      if vivnook_garment_kind == 'top' or vivnook_garment_kind == 'pant' or item.product.title contains 'Fanny Pack'
+                      if vivnook_garment_kind == 'top' or vivnook_garment_kind == 'pant' or vivnook_garment_kind == 'bag'
                         assign is_standalone_look_product = true
                       endif
                     endunless
@@ -205,7 +207,7 @@
                     assign is_fanny_item = false
                     assign check_handle = item.product.handle | default: item.handle | downcase
                     assign check_title = item.product.title | default: item.title | downcase
-                    if check_handle contains 'fanny' or check_title contains 'fanny' or check_title contains '腰包'
+                    if vivnook_garment_kind == 'bag' or check_handle contains 'fanny' or check_title contains 'fanny' or check_title contains '腰包'
                       assign is_fanny_item = true
                     endif
 

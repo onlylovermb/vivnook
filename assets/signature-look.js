@@ -317,7 +317,7 @@
       body: JSON.stringify({ updates, sections: groupedSections(), sections_url: window.location.pathname }),
     });
     const updatedCart = await response.json();
-    if (!response.ok || updatedCart.errors) throw new Error(updatedCart.description || 'Unable to update THE LOOK quantity.');
+    if (!response.ok || updatedCart.errors) throw new Error(updatedCart.description || 'Unable to update the Scrub Set quantity.');
     return updatedCart;
   };
   const buildCartItems = (form, selection, configuration, bundleInstance, bundleSignature, groupId) => {
@@ -447,7 +447,7 @@
           pendingCart?.update('Uploading your original logo…');
           logoLineKey = await window.VivnookEmbroideryPhase0.addLogoMultipart(form, configuration, groupId, Number(formData.get('quantity') || 1));
         }
-        pendingCart?.update('Adding your Signature Look and personalization…');
+        pendingCart?.update('Adding your Scrub Set and personalization…');
         const response = await fetch(ajaxRoute(FoxTheme.routes.cart_add_url), {
           ...FoxTheme.utils.fetchConfig('javascript'),
           headers: {
@@ -463,7 +463,7 @@
         });
         const result = await parseCartResponse(response, 'Shopify returned an unexpected cart response. Please try again.');
         if (!response.ok || result.status) {
-          throw new Error(result.description || result.message || 'Unable to add THE LOOK to your cart.');
+          throw new Error(result.description || result.message || 'Unable to add the Scrub Set to your cart.');
         }
         committed = true;
         pendingCart?.update('Finalizing your cart…');
@@ -477,8 +477,8 @@
         throw error;
       }
     } catch (error) {
-      pendingCart?.fail(error.message || 'Unable to add THE LOOK to your cart. Please try again.');
-      showError(form, error.message || 'Unable to add THE LOOK to your cart. Please try again.');
+      pendingCart?.fail(error.message || 'Unable to add the Scrub Set to your cart. Please try again.');
+      showError(form, error.message || 'Unable to add the Scrub Set to your cart. Please try again.');
     } finally {
       submitting = false;
       submitButton?.removeAttribute('aria-disabled');
