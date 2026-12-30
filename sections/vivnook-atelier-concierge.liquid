@@ -14,8 +14,8 @@
             <p>Bespoke Tailoring &amp; Signature Embroidery</p>
             <p>Accommodating the unique movements of every individual. We offer personalized inseam alterations and precision-crafted signature embroidery to sculpt a clinical wardrobe uniquely yours.</p>
           {% elsif block.settings.heading == 'The Concierge' %}
-            <p>Complimentary Global Distribution &amp; Flawless Returns</p>
-            <p>Enjoy complimentary priority shipping worldwide, with dedicated transit delivering your wardrobe within 6–10 business days. Seamless, stress-free returns are honored globally, excluding custom orders and bespoke alterations.</p>
+            <p>{{ 'shipping_offer.heading' | t }}</p>
+            <p>{{ 'shipping_offer.concierge' | t }} Seamless, stress-free returns are honored globally, excluding custom orders and bespoke alterations.</p>
           {% elsif block.settings.body != blank %}
             {{ block.settings.body }}
           {% endif %}

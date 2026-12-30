@@ -93,7 +93,7 @@
             "icon_2": "arrow-up-left",
             "heading_2": "30 day returns",
             "icon_3": "package",
-            "heading_3": "Orders over $100 ship free"
+            "heading_3": "Orders of $50 or more ship free"
           }
         },
         "pickup_availability": {
@@ -139,7 +139,7 @@
           "settings": {
             "heading": "Shipping & Returns",
             "icon": "none",
-            "content": "<p>Effortless Shipping & Hassle-Free Returns for Your Convenience.</p>",
+            "content": "<p>Free standard shipping on orders of US$50 or more. See our shipping policy for eligible destinations and rates.</p>",
             "custom_liquid": "",
             "page": "",
             "default_open": false

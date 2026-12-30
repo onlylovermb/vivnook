@@ -372,7 +372,7 @@
               product_id: product.id
             -%}
             {%- if product.template_suffix == 'signature-look' -%}
-              <p class="look-shipping"><span>Free Shipping for $100+ orders and Free Returns</span><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Learn More</a></p>
+              <p class="look-shipping"><span>{{ 'shipping_offer.product' | t }}</span><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}">Learn More</a></p>
             {%- endif -%}
           </div>
         {%- when 'pickup_availability' -%}

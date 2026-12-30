@@ -249,6 +249,12 @@ document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth +
       {% sections 'header-group' %}
 
       <main id="MainContent" class="main-content content-for-layout focus-none" role="main" tabindex="-1">
+        {%- if request.path == shop.shipping_policy.url -%}
+          <div class="shopify-policy__container rte" style="padding-block: 2.4rem 0; gap: 0.6rem;">
+            <p>{{ 'shipping_offer.policy' | t }}</p>
+            <a class="underline" href="/pages/help-center-shipping-rates">{{ 'shipping_offer.rates' | t }}</a>
+          </div>
+        {%- endif -%}
         {{ content_for_layout }}
       </main>
 

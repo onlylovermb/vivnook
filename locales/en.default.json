@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "shipping_offer": {
+    "heading": "Standard Shipping & Returns",
+    "concierge": "Enjoy free standard shipping on orders of US$50 or more to all destinations we serve.",
+    "product": "Free Shipping on $50+ Orders and Free Returns",
+    "policy": "Standard shipping is free on orders of US$50 or more. For orders under US$50, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.",
+    "rates": "View destinations and shipping rates"
+  },
   "general": {
     "password_page": {
       "login_form_heading": "Enter store using password:",
@@ -66,8 +73,8 @@
         "button": "Apply"
       },
       "free_shipping": {
-        "remaining_html": "Spend {{ remaining_amount }} more to reach free shipping!",
-        "congratulations_html": "Enjoy Free Shipping"
+        "remaining_html": "Spend {{ remaining_amount }} more for free standard shipping.",
+        "congratulations_html": "Enjoy free standard shipping"
       },
       "shipping_calculator": {
         "title": "Estimate Shipping",

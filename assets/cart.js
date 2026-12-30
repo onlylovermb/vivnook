@@ -1008,7 +1008,7 @@ class FreeShippingGoal extends HTMLElement {
     // Goal expressed in the active currency's major units.
     this.goalMajor = this.resolveGoalMajor();
 
-    this.onCartUpdated = (event) => this.updateShippingGoal(event.detail.cart.items_subtotal_price);
+    this.onCartUpdated = (event) => this.updateShippingGoal(event.detail.cart.total_price ?? event.detail.cart.items_subtotal_price);
   }
 
   connectedCallback() {
