@@ -660,6 +660,90 @@
         "divider_width": "fixed",
         "custom_class": ""
       }
+    },
+    "vivnook_customer_review_agwXzz": {
+      "type": "vivnook-customer-review",
+      "blocks": {
+        "review_gQgQmD": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183851.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_rUFWFh": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183843.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_bVxNLM": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183848.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_DU7JKY": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183833.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_zrkhDe": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_TLFbac": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_L9MgDH": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_CDnDmR": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_gQgQmD",
+        "review_rUFWFh",
+        "review_bVxNLM",
+        "review_DU7JKY",
+        "review_zrkhDe",
+        "review_TLFbac",
+        "review_L9MgDH",
+        "review_CDnDmR"
+      ],
+      "name": "Customer review",
+      "settings": {
+        "aria_label": "Customer Review",
+        "heading": "Customer Review"
+      }
     }
   },
   "order": [
@@ -670,6 +754,7 @@
     "image_width_text_columns_mptn3b",
     "collapsible_tabs_Q4FgXW",
     "image_with_text_overlay_nfAxy4",
+    "vivnook_customer_review_agwXzz",
     "related_products_EgizAE"
   ]
 }
