@@ -530,14 +530,6 @@
     "vivnook_customer_review_agwXzz": {
       "type": "vivnook-customer-review",
       "blocks": {
-        "review_gQgQmD": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/20270101183851.jpg",
-            "caption": "",
-            "link": ""
-          }
-        },
         "review_rUFWFh": {
           "type": "review",
           "settings": {
@@ -546,10 +538,18 @@
             "link": ""
           }
         },
+        "review_gQgQmD": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183851.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
         "review_DU7JKY": {
           "type": "review",
           "settings": {
-            "image": "shopify://shop_images/20270101183833.jpg",
+            "image": "shopify://shop_images/20270101232353.png",
             "caption": "",
             "link": ""
           }
@@ -596,8 +596,8 @@
         }
       },
       "block_order": [
-        "review_gQgQmD",
         "review_rUFWFh",
+        "review_gQgQmD",
         "review_DU7JKY",
         "review_bVxNLM",
         "review_zrkhDe",

@@ -248,7 +248,7 @@
       "custom_css": [
         "@media (min-width: 750px) {.vivnook-fabric-lab {grid-template-rows: calc(50vw * 5 / 4) !important; height: calc(50vw * 5 / 4) !important; } .vivnook-fabric-lab__left, .vivnook-fabric-lab__image {max-height: calc(50vw * 5 / 4) !important; }}",
         ".vivnook-fabric-lab__image,.vivnook-fabric-lab__image video {aspect-ratio: 4/5 !important; object-fit: cover !important;}",
-        "@media (max-width: 749px) {.vivnook-fabric-lab, .vivnook-fabric-lab__image {height: auto !important; }.vivnook-fabric-lab__feature {order: -1;}}"
+        "@media (max-width: 749px) {.vivnook-fabric-lab, .vivnook-fabric-lab__image {height: auto !important; } .vivnook-fabric-lab__feature {order: -1; }}"
       ],
       "name": "EverTrue fabric lab",
       "settings": {
@@ -277,14 +277,6 @@
     "scrub_customer_review": {
       "type": "vivnook-customer-review",
       "blocks": {
-        "review_gQgQmD": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/20270101183851.jpg",
-            "caption": "",
-            "link": ""
-          }
-        },
         "review_rUFWFh": {
           "type": "review",
           "settings": {
@@ -293,10 +285,10 @@
             "link": ""
           }
         },
-        "review_bVxNLM": {
+        "review_gQgQmD": {
           "type": "review",
           "settings": {
-            "image": "shopify://shop_images/20270101183848.jpg",
+            "image": "shopify://shop_images/20270101183851.jpg",
             "caption": "",
             "link": ""
           }
@@ -304,7 +296,15 @@
         "review_DU7JKY": {
           "type": "review",
           "settings": {
-            "image": "shopify://shop_images/20270101183833.jpg",
+            "image": "shopify://shop_images/20270101232353.png",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_bVxNLM": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183848.jpg",
             "caption": "",
             "link": ""
           }
@@ -343,10 +343,10 @@
         }
       },
       "block_order": [
-        "review_gQgQmD",
         "review_rUFWFh",
-        "review_bVxNLM",
+        "review_gQgQmD",
         "review_DU7JKY",
+        "review_bVxNLM",
         "review_zrkhDe",
         "review_TLFbac",
         "review_L9MgDH",
