@@ -546,18 +546,18 @@
             "link": ""
           }
         },
-        "review_bVxNLM": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/20270101183848.jpg",
-            "caption": "",
-            "link": ""
-          }
-        },
         "review_DU7JKY": {
           "type": "review",
           "settings": {
             "image": "shopify://shop_images/20270101183833.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_bVxNLM": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183848.jpg",
             "caption": "",
             "link": ""
           }
@@ -598,8 +598,8 @@
       "block_order": [
         "review_gQgQmD",
         "review_rUFWFh",
-        "review_bVxNLM",
         "review_DU7JKY",
+        "review_bVxNLM",
         "review_zrkhDe",
         "review_TLFbac",
         "review_L9MgDH",
