@@ -275,59 +275,67 @@
       }
     },
     "scrub_customer_review": {
-      "type": "vivnook-scrub-customer-review",
+      "type": "vivnook-customer-review",
       "blocks": {
-        "review_1": {
+        "review_gQgQmD": {
           "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183851.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_rUFWFh": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183843.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_bVxNLM": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183848.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_DU7JKY": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183833.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_zrkhDe": {
+          "type": "review",
+          "disabled": true,
           "settings": {
             "caption": "",
             "link": ""
           }
         },
-        "review_2": {
+        "review_TLFbac": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "caption": "",
             "link": ""
           }
         },
-        "review_3": {
+        "review_L9MgDH": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "caption": "",
             "link": ""
           }
         },
-        "review_4": {
+        "review_CDnDmR": {
           "type": "review",
-          "settings": {
-            "caption": "",
-            "link": ""
-          }
-        },
-        "review_5": {
-          "type": "review",
-          "settings": {
-            "caption": "",
-            "link": ""
-          }
-        },
-        "review_6": {
-          "type": "review",
-          "settings": {
-            "caption": "",
-            "link": ""
-          }
-        },
-        "review_7": {
-          "type": "review",
-          "settings": {
-            "caption": "",
-            "link": ""
-          }
-        },
-        "review_8": {
-          "type": "review",
+          "disabled": true,
           "settings": {
             "caption": "",
             "link": ""
@@ -335,16 +343,16 @@
         }
       },
       "block_order": [
-        "review_1",
-        "review_2",
-        "review_3",
-        "review_4",
-        "review_5",
-        "review_6",
-        "review_7",
-        "review_8"
+        "review_gQgQmD",
+        "review_rUFWFh",
+        "review_bVxNLM",
+        "review_DU7JKY",
+        "review_zrkhDe",
+        "review_TLFbac",
+        "review_L9MgDH",
+        "review_CDnDmR"
       ],
-      "disabled": true,
+      "name": "Customer review",
       "settings": {
         "aria_label": "Customer Review",
         "heading": "Customer Review"
