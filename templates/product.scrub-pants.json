@@ -339,55 +339,6 @@
         "heading": "Customer Review"
       }
     },
-    "scrub_finale_banner": {
-      "type": "vivnook-scrub-finale-banner",
-      "custom_css": [
-        ".vivnook-finale-banner,.vivnook-finale-banner__copy {position: relative !important; z-index: 2 !important;}"
-      ],
-      "settings": {
-        "aria_label": "The Atelier and Finale banner",
-        "left_image": "shopify://shop_images/25a2ae4f3aeacec2f66ab92e67040928.png",
-        "left_heading": "Thoughtful Details, Better Care",
-        "right_image": "shopify://shop_images/aac65d016ca218544d481e800d820749.webp",
-        "right_heading": "Care for the Ones Who Care.",
-        "right_subheading": "Long shifts. Full days. Countless small acts of care.",
-        "right_body": "<p>We create workwear with thoughtful fits and considered details, so you can feel more like yourself in the work you do.</p>",
-        "left_heading_size": 30,
-        "left_heading_weight": 400,
-        "left_heading_size_mobile": 27,
-        "left_heading_weight_mobile": 400,
-        "left_subheading_size": 20,
-        "left_subheading_weight": 400,
-        "left_subheading_size_mobile": 18,
-        "left_subheading_weight_mobile": 400,
-        "left_body_size": 14,
-        "left_body_weight": 400,
-        "left_body_size_mobile": 14,
-        "left_body_weight_mobile": 400,
-        "left_vertical_position": -30,
-        "left_vertical_position_mobile": 0,
-        "right_heading_size": 30,
-        "right_heading_weight": 400,
-        "right_heading_size_mobile": 27,
-        "right_heading_weight_mobile": 400,
-        "right_subheading_size": 20,
-        "right_subheading_weight": 400,
-        "right_subheading_size_mobile": 18,
-        "right_subheading_weight_mobile": 400,
-        "right_body_size": 14,
-        "right_body_weight": 400,
-        "right_body_size_mobile": 14,
-        "right_body_weight_mobile": 400,
-        "right_vertical_position": 60,
-        "right_vertical_position_mobile": 50,
-        "left_detail_1_subtitle": "Made to Fit",
-        "left_detail_1_body": "<p>Complimentary hemming tailored to your height. Custom-altered items are final sale.</p>",
-        "left_detail_2_subtitle": "Delivery, Made Simple",
-        "left_detail_2_body": "<p>Free standard shipping on orders of US$50 or more. Delivery takes 6–12 business days where available.</p>",
-        "left_detail_3_subtitle": "A Little More Peace of Mind",
-        "left_detail_3_body": "<p>Enjoy 14-day returns on eligible, unaltered items.</p>"
-      }
-    },
     "testimonials_8JHr3L": {
       "type": "testimonials",
       "blocks": {
@@ -525,7 +476,6 @@
     "main",
     "scrub_fabric_laboratory",
     "scrub_customer_review",
-    "scrub_finale_banner",
     "testimonials_8JHr3L",
     "related_products_EgizAE"
   ]
