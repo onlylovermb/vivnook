@@ -339,12 +339,97 @@
         "left_detail_3_subtitle": "A Little More Peace of Mind",
         "left_detail_3_body": "<p>Enjoy 14-day returns on eligible, unaltered items.</p>"
       }
+    },
+    "vivnook_customer_review_agwXzz": {
+      "type": "vivnook-customer-review",
+      "blocks": {
+        "review_gQgQmD": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183851.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_rUFWFh": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183843.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_bVxNLM": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183848.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_DU7JKY": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/20270101183833.jpg",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_zrkhDe": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_TLFbac": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_L9MgDH": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        },
+        "review_CDnDmR": {
+          "type": "review",
+          "disabled": true,
+          "settings": {
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_gQgQmD",
+        "review_rUFWFh",
+        "review_bVxNLM",
+        "review_DU7JKY",
+        "review_zrkhDe",
+        "review_TLFbac",
+        "review_L9MgDH",
+        "review_CDnDmR"
+      ],
+      "name": "Customer review",
+      "settings": {
+        "aria_label": "Customer Review",
+        "heading": "Customer Review"
+      }
     }
   },
   "order": [
     "breadcrumbs",
     "main",
     "fanny_features",
+    "vivnook_customer_review_agwXzz",
     "vivnook_finale_banner_rVL8ar"
   ]
 }
