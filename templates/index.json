@@ -194,7 +194,7 @@
           "settings": {
             "heading": "The Concierge",
             "image": "shopify://shop_images/416756186493a35002d200370eb1ed72.webp",
-            "body": "<h6><strong>Standard Shipping & Returns</strong><br/></h6><p>Enjoy free standard shipping on orders of US$50 or more to all destinations we serve. Seamless, stress-free returns are honored globally, excluding custom orders and bespoke alterations.</p>",
+            "body": "<h6><strong>Standard Shipping & Returns</strong><br/></h6><p>Enjoy free standard shipping on orders of US$100 or more to all destinations we serve. Seamless, stress-free returns are honored globally, excluding custom orders and bespoke alterations.</p>",
             "link": "/policies/shipping-policy"
           }
         }
@@ -368,7 +368,7 @@
           "type": "faq",
           "settings": {
             "question": "What Are Your Shipping Rates & Delivery Times?",
-            "answer": "<p>Standard shipping is free on orders of US$50 or more. For orders under US$50, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</p><p>Most standard orders are processed within 1–3 business days, followed by estimated transit times of:</p><ul><li>United States: 7–12 business days</li><li>Australia: 8–12 business days</li><li>Europe: 6–10 business days (Italy: 8–12)</li><li>Asia: 3–5 business days</li></ul><p>Custom and embroidered orders require an additional 5–10 business days for processing.<br/><br/></p>"
+            "answer": "<p>Standard shipping is free on orders of US$100 or more. For orders under US$100, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</p><p>Most standard orders are processed within 1–3 business days, followed by estimated transit times of:</p><ul><li>United States: 7–12 business days</li><li>Australia: 8–12 business days</li><li>Europe: 6–10 business days (Italy: 8–12)</li><li>Asia: 3–5 business days</li></ul><p>Custom and embroidered orders require an additional 5–10 business days for processing.<br/><br/></p>"
           }
         },
         "faq_3": {

@@ -94,7 +94,7 @@
         "tops_shipping": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<div class=\"tops-shipping\" style=\"display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;margin-top:0!important;margin-bottom:0!important;padding:0!important;font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;\"><span style=\"font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;\">Free Shipping on $50+ Orders and Free Returns</span><a href=\"{{ shop.shipping_policy.url }}\" style=\"font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;text-decoration:underline!important;white-space:nowrap!important;\">Learn More</a></div>"
+            "custom_liquid": "<div class=\"tops-shipping\" style=\"display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;margin-top:0!important;margin-bottom:0!important;padding:0!important;font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;\"><span style=\"font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;\">Free Shipping on $100+ Orders and Free Returns</span><a href=\"{{ shop.shipping_policy.url }}\" style=\"font-family:Helvetica,Arial,sans-serif!important;font-weight:300!important;font-size:12px!important;line-height:1.4!important;text-decoration:underline!important;white-space:nowrap!important;\">Learn More</a></div>"
           }
         },
         "icon_with_text": {
@@ -109,7 +109,7 @@
             "icon_2": "arrow-up-left",
             "heading_2": "30 day returns",
             "icon_3": "package",
-            "heading_3": "Orders of $50 or more ship free"
+            "heading_3": "Orders of $100 or more ship free"
           }
         },
         "pickup_availability": {
@@ -157,7 +157,7 @@
           "settings": {
             "heading": "Shipping & Returns",
             "icon": "none",
-            "content": "<p>Standard shipping is free on orders of US$50 or more. For orders under US$50, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</p><p>Standard orders are usually processed within 1–3 business days. Custom and embroidered orders require an additional 5–10 business days before shipping.</p><p><strong>Estimated transit time</strong><br/>United States: 7–12 business days<br/>Australia: 8–12 business days<br/>Europe: 6–10 business days<br/>Asia: 3–5 business days</p><p>Applicable VAT, GST or sales tax is shown at checkout where required. Vivnook covers applicable customs duties and import charges, so there are no surprise customs fees on delivery.</p><p>See our Shipping & Returns Policy for full details.</p>",
+            "content": "<p>Standard shipping is free on orders of US$100 or more. For orders under US$100, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</p><p>Standard orders are usually processed within 1–3 business days. Custom and embroidered orders require an additional 5–10 business days before shipping.</p><p><strong>Estimated transit time</strong><br/>United States: 7–12 business days<br/>Australia: 8–12 business days<br/>Europe: 6–10 business days<br/>Asia: 3–5 business days</p><p>Applicable VAT, GST or sales tax is shown at checkout where required. Vivnook covers applicable customs duties and import charges, so there are no surprise customs fees on delivery.</p><p>See our Shipping & Returns Policy for full details.</p>",
             "custom_liquid": "",
             "page": "",
             "default_open": false
@@ -335,7 +335,7 @@
         "left_detail_1_subtitle": "Made to Fit",
         "left_detail_1_body": "<p>Complimentary hemming tailored to your height. Custom-altered items are final sale.</p>",
         "left_detail_2_subtitle": "Delivery, Made Simple",
-        "left_detail_2_body": "<p>Free standard shipping on orders of US$50 or more. Delivery takes 6–12 business days where available.</p>",
+        "left_detail_2_body": "<p>Free standard shipping on orders of US$100 or more. Delivery takes 6–12 business days where available.</p>",
         "left_detail_3_subtitle": "A Little More Peace of Mind",
         "left_detail_3_body": "<p>Enjoy 14-day returns on eligible, unaltered items.</p>"
       }

@@ -10,9 +10,9 @@
 {
   "shipping_offer": {
     "heading": "Standard Shipping & Returns",
-    "concierge": "Enjoy free standard shipping on orders of US$50 or more to all destinations we serve.",
-    "product": "Free Shipping on $50+ Orders and Free Returns",
-    "policy": "Standard shipping is free on orders of US$50 or more. For orders under US$50, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.",
+    "concierge": "Enjoy free standard shipping on orders of US$100 or more to all destinations we serve.",
+    "product": "Free Shipping on $100+ Orders and Free Returns",
+    "policy": "Standard shipping is free on orders of US$100 or more. For orders under US$100, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.",
     "rates": "View destinations and shipping rates"
   },
   "general": {

@@ -103,7 +103,7 @@
             "icon_2": "arrow-up-left",
             "heading_2": "30 day returns",
             "icon_3": "package",
-            "heading_3": "Orders of $50 or more ship free"
+            "heading_3": "Orders of $100 or more ship free"
           }
         },
         "pickup_availability": {
@@ -151,7 +151,7 @@
           "settings": {
             "heading": "Shipping & Returns",
             "icon": "none",
-            "content": "<p><strong>Shipping</strong></p><ul><li>Standard shipping is free on orders of US$50 or more. For orders under US$50, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</li><li>Standard orders are processed within 1–3 business days. Custom and embroidered orders require an additional 5–10 business days.</li><li>Estimated delivery after dispatch: US 7–12, Australia 8–12, Europe 6–12, Asia 3–5 business days.</li></ul><p><strong>Returns</strong></p><ul><li>Return requests are reviewed case by case. Please contact <a href=\"mailto:support@vivnook.com\">support@vivnook.com</a> before sending items back.</li><li>Embroidered or altered items are not eligible for change-of-mind returns, subject to applicable law.</li></ul><p><strong>Duties & Taxes</strong></p><p>Applicable taxes are shown at checkout where required. Vivnook covers applicable customs duties and import charges.</p><p>See our full Shipping & Returns Policy for details.</p>",
+            "content": "<p><strong>Shipping</strong></p><ul><li>Standard shipping is free on orders of US$100 or more. For orders under US$100, standard shipping is US$3.58 to mainland China and US$9.99 to all other destinations we serve. Expedited shipping costs extra where available.</li><li>Standard orders are processed within 1–3 business days. Custom and embroidered orders require an additional 5–10 business days.</li><li>Estimated delivery after dispatch: US 7–12, Australia 8–12, Europe 6–12, Asia 3–5 business days.</li></ul><p><strong>Returns</strong></p><ul><li>Return requests are reviewed case by case. Please contact <a href=\"mailto:support@vivnook.com\">support@vivnook.com</a> before sending items back.</li><li>Embroidered or altered items are not eligible for change-of-mind returns, subject to applicable law.</li></ul><p><strong>Duties & Taxes</strong></p><p>Applicable taxes are shown at checkout where required. Vivnook covers applicable customs duties and import charges.</p><p>See our full Shipping & Returns Policy for details.</p>",
             "custom_liquid": "",
             "page": "",
             "default_open": false
